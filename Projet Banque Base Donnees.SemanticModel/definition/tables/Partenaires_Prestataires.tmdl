@@ -1,0 +1,126 @@
+table Partenaires_Prestataires
+	lineageTag: 23efa855-93e1-4c34-ad0e-15b7de2a994c
+
+	column ID_Partenaire
+		dataType: string
+		isHidden
+		lineageTag: 23743725-78d5-456e-82a2-868e18c7e816
+		summarizeBy: none
+		sourceColumn: ID_Partenaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Partenaire
+		dataType: string
+		lineageTag: 974d4c4e-b813-4332-a077-1236df0dde97
+		summarizeBy: none
+		sourceColumn: Nom_Partenaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pays
+		dataType: string
+		lineageTag: ccf5c2b6-2e67-4c9c-8491-9e86133cc8d1
+		summarizeBy: none
+		sourceColumn: Pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: ec36bed1-3b3e-4b8b-8f8f-12e0c994a7e8
+		summarizeBy: none
+		sourceColumn: Ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Partenaire
+		dataType: string
+		lineageTag: 378071f8-00db-440e-a24f-c6259c5b6050
+		summarizeBy: none
+		sourceColumn: Type_Partenaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contact_Référent
+		dataType: string
+		lineageTag: 04449f9e-4cd5-412f-ae6d-b1661ff68e13
+		summarizeBy: none
+		sourceColumn: Contact_Référent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Téléphone
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a8bf69a-9591-443d-8aca-aab16056dc70
+		summarizeBy: sum
+		sourceColumn: Téléphone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 79654756-4fd3-440b-8c74-d9482012c298
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Délai_Intervention_Moyen_Jours
+		dataType: int64
+		formatString: 0
+		lineageTag: 86619ae2-d463-4d85-ae84-7068e5bb6e23
+		summarizeBy: sum
+		sourceColumn: Délai_Intervention_Moyen_Jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score_Fiabilité
+		dataType: double
+		lineageTag: 2e002dde-1acd-45ea-86a9-0e954a052f88
+		summarizeBy: sum
+		sourceColumn: Score_Fiabilité
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Devise_Règlement
+		dataType: string
+		lineageTag: 9a74f5dd-f471-4838-a1f3-23fd4e9cd8f3
+		summarizeBy: none
+		sourceColumn: Devise_Règlement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: f3f6bd9c-75b4-4304-bbea-883303262c59
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Partenariat
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a39089a1-c9a2-4e4f-b25e-2624758dbecc
+		summarizeBy: none
+		sourceColumn: Date_Partenariat
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Partenaires_Prestataires = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Partenaires_Prestataires_Sheet = Source{[Item="Partenaires_Prestataires",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Partenaires_Prestataires_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Partenaire", type text}, {"Nom_Partenaire", type text}, {"Pays", type text}, {"Ville", type text}, {"Type_Partenaire", type text}, {"Contact_Référent", type text}, {"Téléphone", Int64.Type}, {"Email", type text}, {"Délai_Intervention_Moyen_Jours", Int64.Type}, {"Score_Fiabilité", type number}, {"Devise_Règlement", type text}, {"Statut", type text}, {"Date_Partenariat", type date}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

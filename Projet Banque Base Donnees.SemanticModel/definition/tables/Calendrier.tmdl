@@ -1,0 +1,103 @@
+table Calendrier
+	dataCategory: Time
+	lineageTag: 400c27e1-4f23-4a18-96fb-414aa0b32f90
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: ff63f477-dc05-426e-a52f-00dca6cdb075
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bdae91f-97db-4c57-b379-c4ace0dc225f
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cab0210-8dab-4a3b-a606-6958c82d0612
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column NuméroMois
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0434941a-33b6-4035-b74b-b2d40f7c53ff
+		summarizeBy: sum
+		sourceColumn: NuméroMois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: string
+		lineageTag: e81c1fb3-b036-4a21-83d8-44052dc29cb1
+		summarizeBy: none
+		sourceColumn: Mois
+		sortByColumn: NuméroMois
+
+	column Jour
+		dataType: int64
+		formatString: 0
+		lineageTag: a3a7d6b6-aafc-4dfc-ab79-3ff03cd9bd8d
+		summarizeBy: sum
+		sourceColumn: Jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column JourSemaine
+		dataType: string
+		lineageTag: 56318248-0ef3-450c-ad66-1e697c7fb32d
+		summarizeBy: none
+		sourceColumn: JourSemaine
+
+	column Semaine
+		dataType: int64
+		formatString: 0
+		lineageTag: c064b2b9-f20b-4f1d-bc20-91ac72cb16c9
+		summarizeBy: sum
+		sourceColumn: Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnéeMois
+		dataType: string
+		isHidden
+		lineageTag: ed6a81e8-4a35-4834-8012-b134ac0b92d1
+		summarizeBy: none
+		sourceColumn: AnnéeMois
+
+	partition Calendrier = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2015, 1, 1),
+				    EndDate = #date(2026, 12, 31),
+				    DayCount = Duration.Days(EndDate - StartDate) + 1,
+				    #"Liste des dates" = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    #"Converti en table" = Table.FromList(#"Liste des dates", Splitter.SplitByNothing(), {"Date"}),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Converti en table", {{"Date", type date}}),
+				    #"Année ajoutée" = Table.AddColumn(#"Type modifié", "Année", each Date.Year([Date]), Int64.Type),
+				    #"Trimestre ajouté" = Table.AddColumn(#"Année ajoutée", "Trimestre", each Date.QuarterOfYear([Date]), Int64.Type),
+				    #"Numéro de mois ajouté" = Table.AddColumn(#"Trimestre ajouté", "NuméroMois", each Date.Month([Date]), Int64.Type),
+				    #"Mois ajouté" = Table.AddColumn(#"Numéro de mois ajouté", "Mois", each Date.MonthName([Date], "fr-FR"), type text),
+				    #"Jour ajouté" = Table.AddColumn(#"Mois ajouté", "Jour", each Date.Day([Date]), Int64.Type),
+				    #"Jour de semaine ajouté" = Table.AddColumn(#"Jour ajouté", "JourSemaine", each Date.DayOfWeekName([Date], "fr-FR"), type text),
+				    #"Semaine ajoutée" = Table.AddColumn(#"Jour de semaine ajouté", "Semaine", each Date.WeekOfYear([Date]), Int64.Type),
+				    #"AnnéeMois ajoutée" = Table.AddColumn(#"Semaine ajoutée", "AnnéeMois", each Date.ToText([Date], "yyyy-MM"), type text)
+				in
+				    #"AnnéeMois ajoutée"
+
+	annotation PBI_ResultType = Table
+

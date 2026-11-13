@@ -1,0 +1,31 @@
+table Paramètres
+	lineageTag: 184fa74e-26eb-48c8-8b71-47015214b573
+
+	column Column1
+		dataType: string
+		lineageTag: 5120fb07-d024-4c9b-8c9b-f963101309e7
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 5f5ff8da-bf3c-45b1-ba53-3ca1a373f88f
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Paramètres = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Paramètres_Sheet = Source{[Item="Paramètres",Kind="Sheet"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(Paramètres_Sheet,{{"Column1", type text}, {"Column2", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

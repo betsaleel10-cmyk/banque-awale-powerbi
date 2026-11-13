@@ -1,0 +1,376 @@
+table Clients
+	lineageTag: 0f1e932d-a289-4af0-b16d-5ce79363eefd
+
+	/// Nombre total de clients de la banque.
+	measure 'Nombre de Clients' = COUNTROWS(Clients)
+		formatString: #,##0
+		lineageTag: 299320d1-e00b-4754-b2d3-eb9b89eab28e
+
+	/// Nombre de clients au statut Actif.
+	measure 'Nombre de Clients Actifs' = CALCULATE(COUNTROWS(Clients), Clients[Statut] = "Actif")
+		formatString: #,##0
+		lineageTag: 1fa53e24-7386-466e-853f-4126f99f6f36
+
+	/// Nombre de clients au segment Premium.
+	measure 'Nombre de Clients Premium' = CALCULATE(COUNTROWS(Clients), Clients[Client_Premium] = TRUE)
+		formatString: #,##0
+		lineageTag: 52389549-be76-4c9f-820d-a2f482c3a410
+
+	/// Revenu mensuel déclaré moyen des clients.
+	measure 'Revenu Mensuel Moyen' = AVERAGE(Clients[Revenu_Mensuel_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 2785bb56-3791-452e-8695-4caf4e15523e
+
+	/// Somme de la valeur vie client (CLV) du portefeuille.
+	measure 'Valeur Vie Client Totale' = SUM(Clients[Valeur_Vie_Client_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: d9e26d73-e414-4dc2-89c8-d35fc7f67f26
+
+	column ID_Client
+		dataType: string
+		isHidden
+		lineageTag: 193e75a8-7491-4186-8383-159b80e33b9c
+		summarizeBy: none
+		sourceColumn: ID_Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom
+		dataType: string
+		lineageTag: 9d250276-ad4c-4616-b2ab-0985e72e9748
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prénom
+		dataType: string
+		lineageTag: 04ab8ce0-ecb5-421f-8039-f2d9dd316c35
+		summarizeBy: none
+		sourceColumn: Prénom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexe
+		dataType: string
+		lineageTag: f3a3bec0-7779-4bb7-98fd-a348dd1cd83d
+		summarizeBy: none
+		sourceColumn: Sexe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Naissance
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2dd0f88b-5746-4fbf-871f-416fc5dee968
+		summarizeBy: none
+		sourceColumn: Date_Naissance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Âge
+		dataType: int64
+		formatString: 0
+		lineageTag: 3529dcbb-da37-44a4-9041-f52432726b54
+		summarizeBy: sum
+		sourceColumn: Âge
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tranche_Age
+		dataType: string
+		lineageTag: d0c4cea1-216e-4e6d-9da5-38b23591a639
+		summarizeBy: none
+		sourceColumn: Tranche_Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Téléphone
+		dataType: int64
+		formatString: 0
+		lineageTag: b76e8924-3742-4dd3-96b4-6e6ef3431aa0
+		summarizeBy: sum
+		sourceColumn: Téléphone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: a22c98fc-dab1-46f5-8966-4c073b2a6907
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: 0cf7e18a-6cf9-4a05-ac9a-c32df9eaf32a
+		summarizeBy: none
+		sourceColumn: Ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column Région
+		dataType: string
+		lineageTag: cbac0a87-4771-433a-b7fe-9699f1037abc
+		summarizeBy: none
+		sourceColumn: Région
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commune
+		dataType: string
+		lineageTag: 05070fea-0f10-4788-8a52-35b3caa40c25
+		summarizeBy: none
+		sourceColumn: Commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quartier
+		dataType: string
+		lineageTag: a1a1a09d-7529-4e3f-a769-65a2f2c5162c
+		summarizeBy: none
+		sourceColumn: Quartier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profession
+		dataType: string
+		lineageTag: 0a480664-e8ad-4cd5-bc88-e173c7c699e9
+		summarizeBy: none
+		sourceColumn: Profession
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entreprise
+		dataType: string
+		lineageTag: 2b1fc42a-ec14-4766-9cfb-592fa7152e4f
+		summarizeBy: none
+		sourceColumn: Entreprise
+
+		annotation SummarizationSetBy = Automatic
+
+	column Secteur_Activité
+		dataType: string
+		lineageTag: b20aaa16-b4a1-47d3-9852-c41479dae9d7
+		summarizeBy: none
+		sourceColumn: Secteur_Activité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenu_Mensuel_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 311376e0-0d00-426b-a2f0-b21d81e96194
+		summarizeBy: sum
+		sourceColumn: Revenu_Mensuel_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie_Socioprofessionnelle
+		dataType: string
+		lineageTag: 662d1feb-7dc9-4731-b245-d714279a2db1
+		summarizeBy: none
+		sourceColumn: Catégorie_Socioprofessionnelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Numéro_Compte
+		dataType: string
+		lineageTag: 398f522e-a706-4cb4-b41e-6e7647146f5f
+		summarizeBy: none
+		sourceColumn: Numéro_Compte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Compte_Principal
+		dataType: string
+		lineageTag: a77f42a3-450e-4d5a-84b1-cd5a437386c1
+		summarizeBy: none
+		sourceColumn: Type_Compte_Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Ouverture_Compte
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 96edbfc1-10bb-49dd-b409-56860f8ab5e8
+		summarizeBy: none
+		sourceColumn: Date_Ouverture_Compte
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal_Acquisition
+		dataType: string
+		lineageTag: 4c34e317-2d2f-4b4a-884d-8a73dbdb7f9b
+		summarizeBy: none
+		sourceColumn: Canal_Acquisition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origine_Client
+		dataType: string
+		lineageTag: 5e4cdc77-c0a0-4cae-bd09-5010306a35da
+		summarizeBy: none
+		sourceColumn: Origine_Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment_Client
+		dataType: string
+		lineageTag: b27ce9e7-d07e-49da-a0fd-237c4d9dedfa
+		summarizeBy: none
+		sourceColumn: Segment_Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score_Crédit
+		dataType: int64
+		formatString: 0
+		lineageTag: 435ee053-1ca4-41ee-90a6-4fd89fcb31d5
+		summarizeBy: sum
+		sourceColumn: Score_Crédit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Dernière_Connexion_Digitale
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 05dfeca9-ba9e-4e24-8d74-adf28385341b
+		summarizeBy: none
+		sourceColumn: Date_Dernière_Connexion_Digitale
+
+		annotation SummarizationSetBy = Automatic
+
+	column Récence
+		dataType: int64
+		formatString: 0
+		lineageTag: ae864e86-3ff4-4713-a03a-bb2c5e6fa0aa
+		summarizeBy: sum
+		sourceColumn: Récence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fréquence
+		dataType: int64
+		formatString: 0
+		lineageTag: 3113a688-01cd-4dcc-b89c-831dd447172d
+		summarizeBy: sum
+		sourceColumn: Fréquence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur
+		dataType: double
+		lineageTag: de26cfbf-ec29-40eb-9eb5-cd0ce1287c11
+		summarizeBy: sum
+		sourceColumn: Valeur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Commentaires
+		dataType: string
+		lineageTag: 1af5d1ed-2871-4b66-a8e1-bd20bd923b05
+		summarizeBy: none
+		sourceColumn: Commentaires
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre_Opérations
+		dataType: int64
+		formatString: 0
+		lineageTag: 62600259-f2f0-47a1-842a-4a1fe467c73a
+		summarizeBy: sum
+		sourceColumn: Nombre_Opérations
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Total_Opérations_FCFA
+		dataType: double
+		lineageTag: 3d687b99-d844-4c13-ac6e-2f224e53a79a
+		summarizeBy: sum
+		sourceColumn: Montant_Total_Opérations_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dernière_Opération
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 075ff3f4-91d5-4ce6-8e3b-3316ffccbbd4
+		summarizeBy: none
+		sourceColumn: Dernière_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Moyen_Opération_FCFA
+		dataType: double
+		lineageTag: 8d82e435-80f2-4d3c-9b00-26f199c63c05
+		summarizeBy: sum
+		sourceColumn: Montant_Moyen_Opération_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Segment_RFM
+		dataType: string
+		lineageTag: 5b921ea7-f01c-4136-9a61-937cc449ceb3
+		summarizeBy: none
+		sourceColumn: Segment_RFM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score_Fidélité
+		dataType: int64
+		formatString: 0
+		lineageTag: f3f1c008-d84e-424d-b160-ba82161227e9
+		summarizeBy: sum
+		sourceColumn: Score_Fidélité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur_Vie_Client_FCFA
+		dataType: double
+		isHidden
+		lineageTag: f058a7a5-cfba-4df2-8e01-2e2d809dd481
+		summarizeBy: sum
+		sourceColumn: Valeur_Vie_Client_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut
+		dataType: string
+		lineageTag: 0facd51e-48eb-41b9-942e-05556f39ced3
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client_Premium
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: deb6a069-a739-409c-92ca-0b910f04406f
+		summarizeBy: none
+		sourceColumn: Client_Premium
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Clients_Sheet = Source{[Item="Clients",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Clients_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Client", type text}, {"Nom", type text}, {"Prénom", type text}, {"Sexe", type text}, {"Date_Naissance", type date}, {"Âge", Int64.Type}, {"Tranche_Age", type text}, {"Téléphone", Int64.Type}, {"Email", type text}, {"Ville", type text}, {"Région", type text}, {"Commune", type text}, {"Quartier", type text}, {"Profession", type text}, {"Entreprise", type text}, {"Secteur_Activité", type text}, {"Revenu_Mensuel_FCFA", Int64.Type}, {"Catégorie_Socioprofessionnelle", type text}, {"Numéro_Compte", type text}, {"Type_Compte_Principal", type text}, {"Date_Ouverture_Compte", type date}, {"Canal_Acquisition", type text}, {"Origine_Client", type text}, {"Segment_Client", type text}, {"Score_Crédit", Int64.Type}, {"Date_Dernière_Connexion_Digitale", type date}, {"Récence", Int64.Type}, {"Fréquence", Int64.Type}, {"Valeur", type number}, {"Commentaires", type any}, {"Nombre_Opérations", Int64.Type}, {"Montant_Total_Opérations_FCFA", type number}, {"Dernière_Opération", type date}, {"Montant_Moyen_Opération_FCFA", type number}, {"Segment_RFM", type text}, {"Score_Fidélité", Int64.Type}, {"Valeur_Vie_Client_FCFA", type number}, {"Statut", type text}, {"Client_Premium", type logical}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

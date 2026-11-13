@@ -1,0 +1,47 @@
+table Partenaires_Émetteurs
+	lineageTag: 4d0d38c8-5f93-4ff7-adc5-058533bdf0f0
+
+	column Column1
+		dataType: string
+		lineageTag: 5a55941f-62e5-4f34-8b37-a1d1a7d4c4d4
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 76430fc8-c718-4670-a592-6094ef39ac73
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 6dc9ff9f-b027-42ae-b231-fe5a66251cf0
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column4
+		dataType: string
+		lineageTag: 1c17c817-390b-43aa-8d36-7cdb78625cbb
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Partenaires_Émetteurs = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Partenaires_Émetteurs_Sheet = Source{[Item="Partenaires_Émetteurs",Kind="Sheet"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(Partenaires_Émetteurs_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

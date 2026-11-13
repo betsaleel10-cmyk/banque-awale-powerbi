@@ -1,0 +1,136 @@
+table Employés
+	lineageTag: 10ec1e17-edc3-417f-be39-0b0717b147f4
+
+	/// Nombre total d'employés de la banque.
+	measure 'Nombre Employés' = COUNTROWS('Employés')
+		formatString: #,##0
+		lineageTag: 33e33475-deda-43a2-a90d-31825d9876d7
+
+	/// Somme des salaires de base annuels des employés.
+	measure 'Masse Salariale Totale' = SUM('Employés'[Salaire_Base_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: f47fbd9b-36c4-40ea-b059-2662e59b01e7
+
+	column ID_Employé
+		dataType: string
+		isHidden
+		lineageTag: e134a4aa-570e-4080-b5be-fb7681d5606b
+		summarizeBy: none
+		sourceColumn: ID_Employé
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom
+		dataType: string
+		lineageTag: b44655e4-3439-420e-8448-8411eb2a01d3
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prénom
+		dataType: string
+		lineageTag: 6732c352-83af-4c29-93ef-2559002f6dfb
+		summarizeBy: none
+		sourceColumn: Prénom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexe
+		dataType: string
+		lineageTag: e2f584bf-e335-4ae9-b6aa-213b06171277
+		summarizeBy: none
+		sourceColumn: Sexe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poste
+		dataType: string
+		lineageTag: 629b0dc5-dd94-4b3c-a91c-4ca2fafefafd
+		summarizeBy: none
+		sourceColumn: Poste
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Agence
+		dataType: string
+		isHidden
+		lineageTag: c83b2a72-bd86-4640-a9f6-5b765e46a72b
+		summarizeBy: none
+		sourceColumn: ID_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville_Affectation
+		dataType: string
+		lineageTag: 59f95e85-ebd1-4927-ba87-756f5d53c088
+		summarizeBy: none
+		sourceColumn: Ville_Affectation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Embauche
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4f2bff0d-e69e-4b5f-a355-a9c723658bd5
+		summarizeBy: none
+		sourceColumn: Date_Embauche
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salaire_Base_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 65cee9af-5d86-4bba-8605-44219c39acad
+		summarizeBy: sum
+		sourceColumn: Salaire_Base_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Contrat
+		dataType: string
+		lineageTag: 7ed13112-7aa2-4043-934c-dd66759fdbfc
+		summarizeBy: none
+		sourceColumn: Type_Contrat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: ab162068-7967-49ad-a5ff-393862d87e86
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email_Professionnel
+		dataType: string
+		lineageTag: 50663310-aa99-4680-a2ad-66ce37041829
+		summarizeBy: none
+		sourceColumn: Email_Professionnel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Téléphone
+		dataType: int64
+		formatString: 0
+		lineageTag: acb59cfe-dbef-4e9f-8adf-208bee2fc717
+		summarizeBy: sum
+		sourceColumn: Téléphone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Employés = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Employés_Sheet = Source{[Item="Employés",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Employés_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Employé", type text}, {"Nom", type text}, {"Prénom", type text}, {"Sexe", type text}, {"Poste", type text}, {"ID_Agence", type text}, {"Ville_Affectation", type text}, {"Date_Embauche", type date}, {"Salaire_Base_FCFA", Int64.Type}, {"Type_Contrat", type text}, {"Statut", type text}, {"Email_Professionnel", type text}, {"Téléphone", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

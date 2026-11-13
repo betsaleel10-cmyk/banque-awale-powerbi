@@ -1,0 +1,44 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-CI
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Agences","Campagnes_Marketing","Catégories_Produits","Clients","Commandes_Partenaires","Contrôles_Agences","Détails_Opérations","Dictionnaire_Données","Émissions_Instruments","Employés","Encours","KPI_Annuel","KPI_Global","Objectifs_Commerciaux","Offres_Promotionnelles","Opérations","Paramètres","Partenaires_Émetteurs","Partenaires_Prestataires","Produits_Financiers","Réclamations","Règlements","Relations","Sous_Catégories","Calendrier","CheminSource"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Agences
+ref table Campagnes_Marketing
+ref table Catégories_Produits
+ref table Clients
+ref table Commandes_Partenaires
+ref table Contrôles_Agences
+ref table Détails_Opérations
+ref table Dictionnaire_Données
+ref table Émissions_Instruments
+ref table Employés
+ref table Encours
+ref table KPI_Annuel
+ref table KPI_Global
+ref table Objectifs_Commerciaux
+ref table Offres_Promotionnelles
+ref table Opérations
+ref table Paramètres
+ref table Partenaires_Émetteurs
+ref table Partenaires_Prestataires
+ref table Produits_Financiers
+ref table Réclamations
+ref table Règlements
+ref table Relations
+ref table Sous_Catégories
+ref table Calendrier
+
+ref cultureInfo fr-FR
+

@@ -1,0 +1,55 @@
+table Relations
+	lineageTag: 6c5e7cd5-bdb0-4f7d-808f-d81460469511
+
+	column Column1
+		dataType: string
+		lineageTag: b447d7a8-37e4-4f9c-885f-7debb8fbedbb
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 18e40be8-8337-4e48-964f-cf1843daff30
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 101f2193-7188-448f-a159-fe7fd3f07e01
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column4
+		dataType: string
+		lineageTag: 04c6770c-c7ff-4daf-a4c0-63989f08f4c3
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: 67aff9dc-cd28-4fbd-b8fe-6c9b8d758a6d
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Relations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Relations_Sheet = Source{[Item="Relations",Kind="Sheet"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(Relations_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

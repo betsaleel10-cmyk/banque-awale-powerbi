@@ -1,0 +1,145 @@
+table Agences
+	lineageTag: 6113b0bf-ac6a-4a2e-aa05-77ae57a5f1dc
+
+	/// Nombre total d'agences du réseau.
+	measure 'Nombre Agences' = COUNTROWS(Agences)
+		formatString: #,##0
+		lineageTag: 0d9e3977-d498-4f23-a5cf-f9ff7035a05f
+
+	/// Somme des objectifs mensuels d'encours fixés aux agences.
+	measure 'Objectif Encours Mensuel Total' = SUM(Agences[Objectif_Encours_Mensuel_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: b7fe265e-b553-45ee-a52a-bb1a3719cdb5
+
+	column ID_Agence
+		dataType: string
+		isHidden
+		lineageTag: 01bc48c2-3399-4e7c-b463-62ed6eed47fa
+		summarizeBy: none
+		sourceColumn: ID_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Agence
+		dataType: string
+		lineageTag: a0df917d-f580-49ae-9513-67904d043475
+		summarizeBy: none
+		sourceColumn: Nom_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Agence
+		dataType: string
+		lineageTag: 923df327-d9e4-4af5-b211-3523ac855d21
+		summarizeBy: none
+		sourceColumn: Type_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: d17dff8e-ad99-44bc-a8d8-c06dbbf4e2ed
+		summarizeBy: none
+		sourceColumn: Ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column Région
+		dataType: string
+		lineageTag: e1155f8f-5d02-4b42-9a84-5a5df6f86469
+		summarizeBy: none
+		sourceColumn: Région
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commune
+		dataType: string
+		lineageTag: d335016d-ed7b-458f-9b8b-f6a2d142cc1b
+		summarizeBy: none
+		sourceColumn: Commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adresse
+		dataType: string
+		lineageTag: 356aa596-28c6-4174-82bc-133146f4f5b0
+		summarizeBy: none
+		sourceColumn: Adresse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Surface_m2
+		dataType: int64
+		formatString: 0
+		lineageTag: 635293b4-a5b5-4702-8ba6-eefdc332bf21
+		summarizeBy: sum
+		sourceColumn: Surface_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Ouverture
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 84c3da73-ffd0-430f-8940-adc9cbe14e1f
+		summarizeBy: none
+		sourceColumn: Date_Ouverture
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: a116f8d4-53bd-4eb1-84c4-3308dc7a4501
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nb_Employés_Cible
+		dataType: int64
+		formatString: 0
+		lineageTag: fad1826f-8309-4a51-84ef-434330391244
+		summarizeBy: sum
+		sourceColumn: Nb_Employés_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objectif_Encours_Mensuel_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9982c9b-0e4e-4a04-8ea5-4dd8e543f61a
+		summarizeBy: sum
+		sourceColumn: Objectif_Encours_Mensuel_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: 14654449-e268-425d-a8c5-2e1e50c42ca6
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Responsable
+		dataType: string
+		isHidden
+		lineageTag: c6f8bf49-035b-4867-a031-424263fdeafd
+		summarizeBy: none
+		sourceColumn: ID_Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Agences = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Agences_Sheet = Source{[Item="Agences",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Agences_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Agence", type text}, {"Nom_Agence", type text}, {"Type_Agence", type text}, {"Ville", type text}, {"Région", type text}, {"Commune", type text}, {"Adresse", type text}, {"Surface_m2", Int64.Type}, {"Date_Ouverture", type date}, {"Description", type text}, {"Nb_Employés_Cible", Int64.Type}, {"Objectif_Encours_Mensuel_FCFA", Int64.Type}, {"Statut", type text}, {"ID_Responsable", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

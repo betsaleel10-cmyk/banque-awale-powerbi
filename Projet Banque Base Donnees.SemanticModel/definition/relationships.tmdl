@@ -1,0 +1,144 @@
+relationship AutoDetected_a6375ab3-fd45-479a-bbb0-8e4d4c5f2fe8
+	fromColumn: Commandes_Partenaires.ID_Agence
+	toColumn: Agences.ID_Agence
+
+relationship AutoDetected_9fa4d4b0-5f4b-4fa3-a507-8597b4dd85a0
+	fromColumn: Contrôles_Agences.ID_Agence
+	toColumn: Agences.ID_Agence
+
+relationship AutoDetected_f35ace9b-e20b-4d1f-b892-aae171b693a1
+	fromColumn: Employés.ID_Agence
+	toColumn: Agences.ID_Agence
+
+relationship AutoDetected_dbdc0860-4a8b-42ac-b7cd-588f21737cc9
+	fromColumn: Encours.ID_Agence
+	toColumn: Agences.ID_Agence
+
+relationship AutoDetected_86cb8e05-407e-4b4f-89be-8012dbdbc500
+	fromColumn: Opérations.ID_Agence
+	toColumn: Agences.ID_Agence
+
+relationship AutoDetected_5345b60a-032a-4e4e-b081-1e132ffdb7e3
+	fromColumn: Réclamations.ID_Agence
+	toColumn: Agences.ID_Agence
+
+relationship AutoDetected_e4ef9094-6671-4b48-b1f6-43298d630206
+	fromColumn: Campagnes_Marketing.Année
+	toColumn: KPI_Annuel.Année
+
+relationship AutoDetected_a28e8c5e-f048-4fd1-8ebe-f7e19ba5de0d
+	fromColumn: Objectifs_Commerciaux.Année
+	toColumn: KPI_Annuel.Année
+
+relationship AutoDetected_17b5b2b4-fdd1-4a3c-a585-5e91411172aa
+	fromColumn: Offres_Promotionnelles.Année
+	toColumn: KPI_Annuel.Année
+
+relationship AutoDetected_97326899-9b3a-4f5d-b8a1-230098d1fd08
+	fromColumn: Opérations.Année
+	toColumn: KPI_Annuel.Année
+
+relationship AutoDetected_a39359bd-5dda-446d-b52a-3031dfa7a4cb
+	fromColumn: Sous_Catégories.ID_Catégorie
+	toColumn: Catégories_Produits.ID_Catégorie
+
+relationship AutoDetected_734d0e47-12e5-4507-a95f-583cffa82c0e
+	fromColumn: Opérations.ID_Client
+	toColumn: Clients.ID_Client
+
+relationship AutoDetected_22456549-85f5-46c7-8e68-309a5ee0e557
+	fromColumn: Réclamations.ID_Client
+	toColumn: Clients.ID_Client
+
+relationship AutoDetected_41b1b7c9-efcd-4291-a26e-4b6fa49d2267
+	fromColumn: Règlements.ID_Client
+	toColumn: Clients.ID_Client
+
+relationship AutoDetected_c978357d-c1f1-4196-9514-1460a546907a
+	fromColumn: Commandes_Partenaires.ID_Partenaire
+	toColumn: Partenaires_Prestataires.ID_Partenaire
+
+relationship AutoDetected_ad7f935f-a3ca-4b1e-9fc6-b1f557e8b7bb
+	fromColumn: Commandes_Partenaires.ID_Produit
+	toColumn: Produits_Financiers.ID_Produit
+
+relationship AutoDetected_a6fc2387-8741-4606-83ca-a0a01f2f1a68
+	fromColumn: Contrôles_Agences.ID_Produit
+	toColumn: Produits_Financiers.ID_Produit
+
+relationship AutoDetected_a1e76426-e8ca-4e7e-b5ea-792a3f3d984a
+	fromColumn: Détails_Opérations.ID_Produit
+	toColumn: Produits_Financiers.ID_Produit
+
+relationship AutoDetected_30217220-fb56-42e2-af71-1d344da3fbf2
+	fromColumn: Encours.ID_Produit
+	toColumn: Produits_Financiers.ID_Produit
+
+relationship AutoDetected_e5c63d05-02d1-4d55-98c7-8a99e10f2be3
+	fromColumn: Réclamations.ID_Produit
+	toColumn: Produits_Financiers.ID_Produit
+
+relationship AutoDetected_03fced91-86ee-414e-960b-b336d363b340
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Réclamations.ID_Détail
+	toColumn: Détails_Opérations.ID_Détail
+
+relationship AutoDetected_2870bcfc-3d84-4863-8b12-645c9deb5fbc
+	fromColumn: Détails_Opérations.ID_Opération
+	toColumn: Émissions_Instruments.ID_Opération
+
+relationship AutoDetected_72a65fe6-46ce-4560-a544-89f87a583724
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Opérations.ID_Opération
+	toColumn: Émissions_Instruments.ID_Opération
+
+relationship AutoDetected_b4d1d389-84a5-46a3-aadb-37de67570b9a
+	isActive: false
+	fromColumn: Réclamations.ID_Opération
+	toColumn: Émissions_Instruments.ID_Opération
+
+relationship AutoDetected_db8ec608-b9cb-421f-a301-24bbe24dad30
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Règlements.ID_Opération
+	toColumn: Émissions_Instruments.ID_Opération
+
+relationship Calendrier-Campagnes_Marketing
+	fromColumn: Campagnes_Marketing.Date_Début
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Commandes_Partenaires
+	fromColumn: Commandes_Partenaires.Date_Commande
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Contrôles_Agences
+	fromColumn: Contrôles_Agences.Date_Contrôle
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Employés
+	fromColumn: Employés.Date_Embauche
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Encours
+	fromColumn: Encours.Date_Dernière_MàJ
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Offres_Promotionnelles
+	fromColumn: Offres_Promotionnelles.Date_Début
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Opérations
+	fromColumn: Opérations.Date_Opération
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Réclamations
+	fromColumn: Réclamations.Date_Réclamation
+	toColumn: Calendrier.Date
+
+relationship Calendrier-Règlements
+	fromColumn: Règlements.Date_Règlement
+	toColumn: Calendrier.Date

@@ -1,0 +1,119 @@
+table Offres_Promotionnelles
+	lineageTag: 0c0d54d9-3dae-41cb-b3a4-c4fdb60de244
+
+	column ID_Offre
+		dataType: string
+		isHidden
+		lineageTag: 5d02d441-6e7a-4e80-ba77-6edf009b79f9
+		summarizeBy: none
+		sourceColumn: ID_Offre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Offre
+		dataType: string
+		lineageTag: 47108467-3296-47e2-ba48-dee16facde04
+		summarizeBy: none
+		sourceColumn: Nom_Offre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Offre
+		dataType: string
+		lineageTag: df7753ce-2345-460d-9d2f-02d4f102aedf
+		summarizeBy: none
+		sourceColumn: Type_Offre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 8562aae8-b37a-48bc-b2bc-298f04b442b1
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie_Ciblée
+		dataType: string
+		lineageTag: e30884f3-7008-437e-ad6e-796a93b7119a
+		summarizeBy: none
+		sourceColumn: Catégorie_Ciblée
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Agence_Ciblée
+		dataType: string
+		isHidden
+		lineageTag: 12eaee6b-e8db-46d6-b8cf-6a66803edfca
+		summarizeBy: none
+		sourceColumn: ID_Agence_Ciblée
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal_Ciblé
+		dataType: string
+		lineageTag: aeafccec-e999-4f95-9c4d-8be788a8b01e
+		summarizeBy: none
+		sourceColumn: Canal_Ciblé
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Début
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 72e2ef5e-82c1-49de-a692-c5706d6b9cec
+		summarizeBy: none
+		sourceColumn: Date_Début
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0fb38a71-a74c-4047-9835-ffbace97eeae
+		summarizeBy: none
+		sourceColumn: Date_Fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taux_Avantage_%
+		dataType: double
+		lineageTag: e05b2d4d-e287-48a9-89e3-ecaa835f5d39
+		summarizeBy: sum
+		sourceColumn: Taux_Avantage_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Code_Offre
+		dataType: string
+		lineageTag: 26d23307-f54f-4140-86b0-82ba8c31a538
+		summarizeBy: none
+		sourceColumn: Code_Offre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: d3776c80-9b5b-41bc-bde3-a370a42f800d
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Offres_Promotionnelles = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Offres_Promotionnelles_Sheet = Source{[Item="Offres_Promotionnelles",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Offres_Promotionnelles_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Offre", type text}, {"Nom_Offre", type text}, {"Type_Offre", type text}, {"Année", Int64.Type}, {"Catégorie_Ciblée", type text}, {"ID_Agence_Ciblée", type text}, {"Canal_Ciblé", type text}, {"Date_Début", type date}, {"Date_Fin", type date}, {"Taux_Avantage_%", type number}, {"Code_Offre", type text}, {"Statut", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

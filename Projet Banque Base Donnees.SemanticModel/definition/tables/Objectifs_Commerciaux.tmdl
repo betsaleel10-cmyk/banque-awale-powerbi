@@ -1,0 +1,125 @@
+table Objectifs_Commerciaux
+	lineageTag: 785251cd-cf01-4b95-94f5-267558c0f825
+
+	/// Somme des objectifs commerciaux fixés.
+	measure 'Objectif Total' = SUM(Objectifs_Commerciaux[Objectif_Montant_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: b6b5294f-c20b-41da-942b-e130454713c6
+
+	/// Somme des montants réalisés par rapport aux objectifs.
+	measure 'Réalisé Total' = SUM(Objectifs_Commerciaux[Réalisé_Montant_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: ff29ca19-97a7-4336-9a52-3414d9c2cbe5
+
+	/// Taux de réalisation moyen des objectifs commerciaux.
+	measure 'Taux de Réalisation Moyen' = AVERAGE(Objectifs_Commerciaux[Taux_Réalisation])
+		formatString: 0.0%
+		lineageTag: fbb2dae9-1a1f-4972-accc-cd11e2969e91
+
+	column ID_Objectif
+		dataType: string
+		isHidden
+		lineageTag: b01a63bf-f47d-4737-8c06-c30a4e584963
+		summarizeBy: none
+		sourceColumn: ID_Objectif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Cible
+		dataType: string
+		lineageTag: 270bc8b7-ef6c-4109-81de-3c781d41a3b3
+		summarizeBy: none
+		sourceColumn: Type_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Cible
+		dataType: string
+		isHidden
+		lineageTag: 4dbf081f-775d-4219-aa6c-d314c253ed19
+		summarizeBy: none
+		sourceColumn: ID_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 10f7593d-c957-498f-948e-c00a3452f0d9
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 53f462d8-7895-4d15-a008-b876c8f621e7
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objectif_Montant_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd19609c-5501-4050-9152-22360d0ce3ad
+		summarizeBy: sum
+		sourceColumn: Objectif_Montant_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Réalisé_Montant_FCFA
+		dataType: double
+		isHidden
+		lineageTag: 47d22df4-c582-4d6d-8d76-5b3f1c66f410
+		summarizeBy: sum
+		sourceColumn: Réalisé_Montant_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Taux_Réalisation
+		dataType: double
+		isHidden
+		lineageTag: a2dc2791-a5f8-4e31-bd06-ae37d978150e
+		summarizeBy: sum
+		sourceColumn: Taux_Réalisation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut
+		dataType: string
+		lineageTag: 2d3512c7-e1ae-4cbf-9890-3fce24266fa8
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prime_FCFA
+		dataType: double
+		lineageTag: d970d4c8-ea23-4590-9c6e-38a3ba5ee90f
+		summarizeBy: sum
+		sourceColumn: Prime_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Objectifs_Commerciaux = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Objectifs_Commerciaux_Sheet = Source{[Item="Objectifs_Commerciaux",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Objectifs_Commerciaux_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Objectif", type text}, {"Type_Cible", type text}, {"ID_Cible", type text}, {"Année", Int64.Type}, {"Trimestre", Int64.Type}, {"Objectif_Montant_FCFA", Int64.Type}, {"Réalisé_Montant_FCFA", type number}, {"Taux_Réalisation", type number}, {"Statut", type text}, {"Prime_FCFA", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

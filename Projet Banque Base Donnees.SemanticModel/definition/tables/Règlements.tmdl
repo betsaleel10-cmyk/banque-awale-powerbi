@@ -1,0 +1,112 @@
+table Règlements
+	lineageTag: 3bc8bfdc-77a4-445b-9335-9cb3cbb7ab71
+
+	/// Nombre total de règlements enregistrés.
+	measure 'Nombre de Règlements' = COUNTROWS('Règlements')
+		formatString: #,##0
+		lineageTag: 5bc40822-b7aa-4263-8fd1-6e21d668456e
+
+	/// Somme des montants effectivement réglés.
+	measure 'Montant Réglé Total' = SUM('Règlements'[Montant_Réglé_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 70b5f259-085a-466d-ae12-c5f2b31e3f40
+
+	/// Part des règlements au statut Réglé.
+	measure 'Taux de Règlements Réglés' = DIVIDE(CALCULATE(COUNTROWS('Règlements'), 'Règlements'[Statut_Règlement] = "Réglé"), COUNTROWS('Règlements'))
+		formatString: 0.0%
+		lineageTag: 7a85f831-a03c-49a3-9cb9-e56774f93993
+
+	column ID_Règlement
+		dataType: string
+		isHidden
+		lineageTag: 5ddfd9c2-fb1d-4291-8c2e-48b77ae9020a
+		summarizeBy: none
+		sourceColumn: ID_Règlement
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Opération
+		dataType: string
+		isHidden
+		lineageTag: 1f3d199c-113b-4df2-a912-d5dd9968aea7
+		summarizeBy: none
+		sourceColumn: ID_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Client
+		dataType: string
+		isHidden
+		lineageTag: 29a612b1-b407-41d1-8d34-cbf36cc219b7
+		summarizeBy: none
+		sourceColumn: ID_Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Règlement
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eb5cd9c5-50ab-492c-87ed-f647a3ad6932
+		summarizeBy: none
+		sourceColumn: Date_Règlement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mode_Règlement
+		dataType: string
+		lineageTag: 507aaa6d-2186-419a-8743-5186b06dc731
+		summarizeBy: none
+		sourceColumn: Mode_Règlement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Opération_FCFA
+		dataType: double
+		lineageTag: fc48997f-78f3-4b07-b1e9-6b4c5a0343e2
+		summarizeBy: sum
+		sourceColumn: Montant_Opération_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Réglé_FCFA
+		dataType: double
+		isHidden
+		lineageTag: 9db608cb-be77-4fa6-a165-1a70caeeea29
+		summarizeBy: sum
+		sourceColumn: Montant_Réglé_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut_Règlement
+		dataType: string
+		lineageTag: 3fcf0645-2d6a-44cf-8906-f7607e19ed53
+		summarizeBy: none
+		sourceColumn: Statut_Règlement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Référence_Transaction
+		dataType: string
+		lineageTag: 7df7a7b6-2f42-403f-bfc2-518febce8fef
+		summarizeBy: none
+		sourceColumn: Référence_Transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Règlements = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Règlements_Sheet = Source{[Item="Règlements",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Règlements_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Règlement", type text}, {"ID_Opération", type text}, {"ID_Client", type text}, {"Date_Règlement", type date}, {"Mode_Règlement", type text}, {"Montant_Opération_FCFA", type number}, {"Montant_Réglé_FCFA", type number}, {"Statut_Règlement", type text}, {"Référence_Transaction", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

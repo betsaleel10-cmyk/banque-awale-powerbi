@@ -1,0 +1,144 @@
+table Encours
+	lineageTag: 460c0443-2205-4368-821f-74ce6f2e8c24
+
+	/// Valeur totale des encours par produit et agence.
+	measure 'Encours Total' = SUM(Encours[Valeur_Encours_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 97376031-d00c-4e42-a63a-dfd9266c0183
+
+	/// Nombre total de souscriptions actives (comptes/contrats en cours).
+	measure 'Nombre de Souscriptions Actives' = SUM(Encours[Encours_Actuel])
+		formatString: #,##0
+		lineageTag: c910a2b7-0878-44e7-93f6-e997f9837216
+
+	column ID_Encours
+		dataType: string
+		isHidden
+		lineageTag: ef7fe7b6-a8d6-4230-b356-1f818a3cad28
+		summarizeBy: none
+		sourceColumn: ID_Encours
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Produit
+		dataType: string
+		isHidden
+		lineageTag: 9fe4a91c-3267-4e53-8728-9410a57c38b5
+		summarizeBy: none
+		sourceColumn: ID_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Agence
+		dataType: string
+		isHidden
+		lineageTag: 93605a9c-e64f-4f03-9c86-aead0722853e
+		summarizeBy: none
+		sourceColumn: ID_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Encours_Initial
+		dataType: int64
+		formatString: 0
+		lineageTag: 3334a235-e653-4562-b52e-8a61de76afed
+		summarizeBy: sum
+		sourceColumn: Encours_Initial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Souscrit
+		dataType: int64
+		formatString: 0
+		lineageTag: f6dddf05-914b-42fa-bdaf-85624df396ab
+		summarizeBy: sum
+		sourceColumn: Total_Souscrit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Reconduit
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fe09d49-dba3-4542-bdca-84c93c478f3a
+		summarizeBy: sum
+		sourceColumn: Total_Reconduit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Résilié
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a184076-3c1f-4fda-86ef-b4a699c77d85
+		summarizeBy: sum
+		sourceColumn: Total_Résilié
+
+		annotation SummarizationSetBy = Automatic
+
+	column Encours_Actuel
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a6aaf5a-aebf-44ce-957f-9d28660fc430
+		summarizeBy: sum
+		sourceColumn: Encours_Actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seuil_Minimum
+		dataType: int64
+		formatString: 0
+		lineageTag: 94f60e86-df5d-49c4-8678-eef15d374c5c
+		summarizeBy: sum
+		sourceColumn: Seuil_Minimum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seuil_Maximum
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ccb72ca-e711-47ef-94b2-a5c442684ab7
+		summarizeBy: sum
+		sourceColumn: Seuil_Maximum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur_Encours_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbca7f2b-e527-4760-be95-4de21b18f53f
+		summarizeBy: sum
+		sourceColumn: Valeur_Encours_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut_Encours
+		dataType: string
+		lineageTag: cd424564-8ada-4109-90a6-ee32f9213aa8
+		summarizeBy: none
+		sourceColumn: Statut_Encours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Dernière_MàJ
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 82487088-3b0d-4d76-bb2d-e2298b9cf969
+		summarizeBy: none
+		sourceColumn: Date_Dernière_MàJ
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Encours = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Encours_Sheet = Source{[Item="Encours",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Encours_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Encours", type text}, {"ID_Produit", type text}, {"ID_Agence", type text}, {"Encours_Initial", Int64.Type}, {"Total_Souscrit", Int64.Type}, {"Total_Reconduit", Int64.Type}, {"Total_Résilié", Int64.Type}, {"Encours_Actuel", Int64.Type}, {"Seuil_Minimum", Int64.Type}, {"Seuil_Maximum", Int64.Type}, {"Valeur_Encours_FCFA", Int64.Type}, {"Statut_Encours", type text}, {"Date_Dernière_MàJ", type date}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

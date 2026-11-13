@@ -1,0 +1,179 @@
+table Détails_Opérations
+	lineageTag: 72f93b47-68fd-4e4f-8e94-af3b43499153
+
+	/// Nombre de lignes de détail (produits souscrits par opération).
+	measure 'Nombre de Lignes' = COUNTROWS('Détails_Opérations')
+		formatString: #,##0
+		lineageTag: 0aef8f36-438f-4970-a013-517fc6d300b0
+
+	/// Somme des montants des lignes de détail d'opération.
+	measure 'Montant Ligne Total' = SUM('Détails_Opérations'[Montant_Ligne_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: c8324731-d8b1-47ff-bc74-87a226b5e02b
+
+	/// Marge totale dégagée au niveau des lignes de détail.
+	measure 'Marge Ligne Totale' = SUM('Détails_Opérations'[Marge_Ligne_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 14c7ca7e-03cf-4d75-b17a-37b4e2ce7498
+
+	/// Quantité totale de produits financiers souscrits.
+	measure 'Quantité Totale' = SUM('Détails_Opérations'[Quantité])
+		formatString: #,##0
+		lineageTag: 9a897c18-3c0c-43b1-a627-b344e1622344
+
+	column ID_Détail
+		dataType: string
+		isHidden
+		lineageTag: b9096a38-5e59-4fb3-813e-1f2014fe5a1b
+		summarizeBy: none
+		sourceColumn: ID_Détail
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Opération
+		dataType: string
+		isHidden
+		lineageTag: ced7811e-fe8e-4fba-aab9-94e2a5e128ee
+		summarizeBy: none
+		sourceColumn: ID_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Produit
+		dataType: string
+		isHidden
+		lineageTag: ac212fce-e9f0-4d22-abb6-cacdf7b1ad2e
+		summarizeBy: none
+		sourceColumn: ID_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantité
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf5c4900-4e75-41d7-9bc8-195c7d7f13c5
+		summarizeBy: sum
+		sourceColumn: Quantité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie
+		dataType: string
+		lineageTag: f36f1337-5115-439d-aa49-052d13daa346
+		summarizeBy: none
+		sourceColumn: Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Unitaire_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ac6df49-37fc-4a4d-a854-1cfcc404ae39
+		summarizeBy: sum
+		sourceColumn: Montant_Unitaire_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coût_Unitaire_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: dc30cc08-54a0-4eb0-9157-7159295b036a
+		summarizeBy: sum
+		sourceColumn: Coût_Unitaire_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TVA_Taux
+		dataType: double
+		lineageTag: 11c84fee-bee5-49b6-82af-f9f233fea5c0
+		summarizeBy: sum
+		sourceColumn: TVA_Taux
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Remise_%
+		dataType: double
+		lineageTag: d00e71ee-bf18-41e3-b182-3baa41c357e5
+		summarizeBy: sum
+		sourceColumn: Remise_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Ligne_FCFA
+		dataType: double
+		isHidden
+		lineageTag: bdb7c235-689a-4cd8-b8d5-930111b4d243
+		summarizeBy: sum
+		sourceColumn: Montant_Ligne_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Ligne_HT_FCFA
+		dataType: double
+		lineageTag: f688db1a-b18c-4c18-ab6e-a015a89a8d33
+		summarizeBy: sum
+		sourceColumn: Montant_Ligne_HT_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TVA_Ligne_FCFA
+		dataType: double
+		lineageTag: cc563fc5-b47e-406d-8d31-4f2ebb033d54
+		summarizeBy: sum
+		sourceColumn: TVA_Ligne_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coût_Ligne_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bffa0d3-a1ce-4be2-ba8d-1b6dfb2415f1
+		summarizeBy: sum
+		sourceColumn: Coût_Ligne_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marge_Ligne_FCFA
+		dataType: double
+		isHidden
+		lineageTag: 70ac8ae4-5318-4735-9c5b-7043c0386a49
+		summarizeBy: sum
+		sourceColumn: Marge_Ligne_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Brut_Ligne_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dc92e41-f0f8-425e-9ff5-dd32b06d60cd
+		summarizeBy: sum
+		sourceColumn: Montant_Brut_Ligne_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Détails_Opérations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Détails_Opérations_Sheet = Source{[Item="Détails_Opérations",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Détails_Opérations_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Détail", type text}, {"ID_Opération", type text}, {"ID_Produit", type text}, {"Quantité", Int64.Type}, {"Catégorie", type text}, {"Montant_Unitaire_FCFA", Int64.Type}, {"Coût_Unitaire_FCFA", Int64.Type}, {"TVA_Taux", type number}, {"Remise_%", type number}, {"Montant_Ligne_FCFA", type number}, {"Montant_Ligne_HT_FCFA", type number}, {"TVA_Ligne_FCFA", type number}, {"Coût_Ligne_FCFA", Int64.Type}, {"Marge_Ligne_FCFA", type number}, {"Montant_Brut_Ligne_FCFA", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

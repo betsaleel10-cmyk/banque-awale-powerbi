@@ -1,0 +1,334 @@
+table Produits_Financiers
+	lineageTag: a1731337-b892-4456-89f3-43011777ccdf
+
+	/// Nombre total de produits financiers au catalogue.
+	measure 'Nombre de Produits Financiers' = COUNTROWS(Produits_Financiers)
+		formatString: #,##0
+		lineageTag: b67c9eb5-c777-4947-9bbd-16efa28a33c9
+
+	/// Nombre de produits financiers actuellement commercialisés.
+	measure 'Nombre de Produits Actifs' = CALCULATE(COUNTROWS(Produits_Financiers), Produits_Financiers[Statut] = "Actif")
+		formatString: #,##0
+		lineageTag: b49d2ae3-99aa-4e76-bddf-2630e82cb072
+
+	/// Somme des encours actuels tous produits confondus.
+	measure 'Encours Actuel Total' = SUM(Produits_Financiers[Encours_Actuel_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 2d409bb0-8987-4ee2-9130-a2f88c95b3da
+
+	column ID_Produit
+		dataType: string
+		isHidden
+		lineageTag: 3a796c76-2777-4196-a57e-117a9a28831f
+		summarizeBy: none
+		sourceColumn: ID_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code_Produit
+		dataType: string
+		lineageTag: 9ebacc61-d3c2-4135-ba7a-cdbe6d346674
+		summarizeBy: none
+		sourceColumn: Code_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code_Interne
+		dataType: int64
+		formatString: 0
+		lineageTag: fed6fa98-9096-4d68-8e53-4ab39aa8ffab
+		summarizeBy: sum
+		sourceColumn: Code_Interne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Produit
+		dataType: string
+		lineageTag: 86901d23-a653-4c5c-b78f-b8c7687b546c
+		summarizeBy: none
+		sourceColumn: Nom_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 46fdf487-5864-48b8-82bb-5d291a14b8c1
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Partenaire_Émetteur
+		dataType: string
+		isHidden
+		lineageTag: 8535c8f6-440b-47cd-be31-9a15ec20dbfd
+		summarizeBy: none
+		sourceColumn: ID_Partenaire_Émetteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Partenaire_Émetteur
+		dataType: string
+		lineageTag: 02f77c48-6fea-4a87-8a79-847a3873c48c
+		summarizeBy: none
+		sourceColumn: Partenaire_Émetteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie
+		dataType: string
+		lineageTag: 9342e4c6-a470-498f-aea9-f4bac78dc4e2
+		summarizeBy: none
+		sourceColumn: Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sous_Catégorie
+		dataType: string
+		lineageTag: 15fb9c59-d40f-47d8-b665-af59b2c3029a
+		summarizeBy: none
+		sourceColumn: Sous_Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gamme
+		dataType: string
+		lineageTag: 471e3fc2-ab75-4421-b989-5f55d442d52c
+		summarizeBy: none
+		sourceColumn: Gamme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Génération
+		dataType: string
+		lineageTag: 1af78064-b459-49eb-8a3d-556de00d5d5f
+		summarizeBy: none
+		sourceColumn: Génération
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cible_Client
+		dataType: string
+		lineageTag: d1dd941c-a96c-4eaf-91dc-e5caa9ecaefa
+		summarizeBy: none
+		sourceColumn: Cible_Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Taux
+		dataType: string
+		lineageTag: 274dddc6-edac-4cc6-8596-3b5dc51d48bc
+		summarizeBy: none
+		sourceColumn: Type_Taux
+
+		annotation SummarizationSetBy = Automatic
+
+	column Durée_Engagement
+		dataType: string
+		lineageTag: 9d3c43e2-2ef4-49d7-a385-4e377e62483a
+		summarizeBy: none
+		sourceColumn: Durée_Engagement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Devise
+		dataType: string
+		lineageTag: 539afe9d-7108-4906-90a1-455784b73dee
+		summarizeBy: none
+		sourceColumn: Devise
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marché
+		dataType: string
+		lineageTag: f27d78a3-af5e-43d9-82be-825b24ca0ee3
+		summarizeBy: none
+		sourceColumn: Marché
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Partenaire_Prestataire
+		dataType: string
+		isHidden
+		lineageTag: 4b858eed-c19b-4a9e-9f29-146d06edb0ea
+		summarizeBy: none
+		sourceColumn: ID_Partenaire_Prestataire
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coût_Revient_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: dae479fb-8fcb-420b-8c49-e711104e6371
+		summarizeBy: sum
+		sourceColumn: Coût_Revient_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frais_Annuels_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 10262265-1079-4539-a0c9-904428b51003
+		summarizeBy: sum
+		sourceColumn: Frais_Annuels_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TVA_Taux
+		dataType: double
+		lineageTag: a5ee9d15-98c0-48ae-8abd-df9da95181f3
+		summarizeBy: sum
+		sourceColumn: TVA_Taux
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: ffc6a3e5-4709-40d7-9538-2aebe01d2de9
+		summarizeBy: sum
+		sourceColumn: Marge_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marge_%
+		dataType: double
+		lineageTag: 75fe6b64-727e-4eff-acab-a53537f61a90
+		summarizeBy: sum
+		sourceColumn: Marge_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Plafond_Mensuel_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 78ec4c07-3d17-48b4-81de-66a8b638910b
+		summarizeBy: sum
+		sourceColumn: Plafond_Mensuel_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conditions_Éligibilité
+		dataType: string
+		lineageTag: f132dffe-c608-4c39-beb1-9f2db7c49e9e
+		summarizeBy: none
+		sourceColumn: Conditions_Éligibilité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Lancement
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3008a203-9d8f-4087-92a4-a1fa06e4a69c
+		summarizeBy: none
+		sourceColumn: Date_Lancement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Retrait
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c68a5d67-9e4f-4770-a1f0-c9cde6648616
+		summarizeBy: none
+		sourceColumn: Date_Retrait
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: 8eb3a852-2390-4cb4-bc01-f54946ad175c
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produit_Premium
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b803e0b9-ba9c-4e30-9691-6dd3ff733310
+		summarizeBy: none
+		sourceColumn: Produit_Premium
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produit_Tendance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ec2e3f55-7951-403b-be8b-a859996964bc
+		summarizeBy: none
+		sourceColumn: Produit_Tendance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Popularité
+		dataType: int64
+		formatString: 0
+		lineageTag: 40278265-d4e0-42fb-b719-a4df904dad1d
+		summarizeBy: sum
+		sourceColumn: Popularité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taux_Souscription
+		dataType: double
+		lineageTag: 7cfd0694-2983-4ff6-b311-829418725b37
+		summarizeBy: sum
+		sourceColumn: Taux_Souscription
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Seuil_Mini_Souscriptions
+		dataType: int64
+		formatString: 0
+		lineageTag: 0164557b-bdf3-4ba7-bc82-9c852a5786e9
+		summarizeBy: sum
+		sourceColumn: Seuil_Mini_Souscriptions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seuil_Maxi_Souscriptions
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a2d660e-7f0e-418c-9db4-e7d1007a70d3
+		summarizeBy: sum
+		sourceColumn: Seuil_Maxi_Souscriptions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Encours_Actuel_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 97ab7bab-5c15-4aaf-884e-cc791a90f008
+		summarizeBy: sum
+		sourceColumn: Encours_Actuel_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fiche_Produit
+		dataType: string
+		lineageTag: 23977dc5-3e6a-4dce-99c1-4ffd2582c5ab
+		summarizeBy: none
+		sourceColumn: Fiche_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Produits_Financiers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Produits_Financiers_Sheet = Source{[Item="Produits_Financiers",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Produits_Financiers_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Produit", type text}, {"Code_Produit", type text}, {"Code_Interne", Int64.Type}, {"Nom_Produit", type text}, {"Description", type text}, {"ID_Partenaire_Émetteur", type text}, {"Partenaire_Émetteur", type text}, {"Catégorie", type text}, {"Sous_Catégorie", type text}, {"Gamme", type text}, {"Génération", type text}, {"Cible_Client", type text}, {"Type_Taux", type text}, {"Durée_Engagement", type text}, {"Devise", type text}, {"Marché", type text}, {"ID_Partenaire_Prestataire", type text}, {"Coût_Revient_FCFA", Int64.Type}, {"Frais_Annuels_FCFA", Int64.Type}, {"TVA_Taux", type number}, {"Marge_FCFA", Int64.Type}, {"Marge_%", type number}, {"Plafond_Mensuel_FCFA", Int64.Type}, {"Conditions_Éligibilité", type text}, {"Date_Lancement", type date}, {"Date_Retrait", type date}, {"Statut", type text}, {"Produit_Premium", type logical}, {"Produit_Tendance", type logical}, {"Popularité", Int64.Type}, {"Taux_Souscription", type number}, {"Seuil_Mini_Souscriptions", Int64.Type}, {"Seuil_Maxi_Souscriptions", Int64.Type}, {"Encours_Actuel_FCFA", Int64.Type}, {"Fiche_Produit", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,4 @@
+expression CheminSource = "C:\Projets\Projet Banques\BanqueAwaleCI_Base_Donnees.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: aad56a22-3592-41dd-b782-60a542207e6a
+
+	annotation PBI_ResultType = Text

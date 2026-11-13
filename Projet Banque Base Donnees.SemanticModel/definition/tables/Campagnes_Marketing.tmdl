@@ -1,0 +1,200 @@
+table Campagnes_Marketing
+	lineageTag: e0612081-8f5c-4220-a3dd-6f4ce06f2414
+
+	/// Nombre total de campagnes marketing menées.
+	measure 'Nombre de Campagnes' = COUNTROWS(Campagnes_Marketing)
+		formatString: #,##0
+		lineageTag: 54174ba3-1f59-48d4-ad43-31e64087db04
+
+	/// Somme des budgets alloués aux campagnes marketing.
+	measure 'Budget Marketing Total' = SUM(Campagnes_Marketing[Budget_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: f05a7701-c62b-4c6a-9cfa-be98309fff44
+
+	/// Encours attribué aux campagnes marketing.
+	measure 'Encours Généré par Campagnes' = SUM(Campagnes_Marketing[Encours_Généré_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: afb2c9ce-317a-449a-bb11-7884fc63e2c5
+
+	/// Retour sur investissement des campagnes, pondéré par le budget : (revenu généré - budget) / budget. 100 % = chaque FCFA investi en rapporte 2.
+	measure 'ROI Moyen Campagnes' = DIVIDE(SUMX(Campagnes_Marketing, Campagnes_Marketing[Budget_FCFA] * Campagnes_Marketing[ROAS]) - SUM(Campagnes_Marketing[Budget_FCFA]), SUM(Campagnes_Marketing[Budget_FCFA]))
+		formatString: 0.0%
+		lineageTag: 69f3fb3a-ac0e-4ff8-a506-bce8d435ee8c
+
+	column ID_Campagne
+		dataType: string
+		isHidden
+		lineageTag: 0b7c94c8-ef3c-4774-8c3e-bee9b81421ee
+		summarizeBy: none
+		sourceColumn: ID_Campagne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Campagne
+		dataType: string
+		lineageTag: beb7ff54-3651-45d2-ad54-c18be0078805
+		summarizeBy: none
+		sourceColumn: Nom_Campagne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal
+		dataType: string
+		lineageTag: 5f7c644f-55ce-4d7c-9aa7-7068661cf9d8
+		summarizeBy: none
+		sourceColumn: Canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objectif
+		dataType: string
+		lineageTag: 9cae45ba-bc86-40f0-8a63-c854a2cd0d6b
+		summarizeBy: none
+		sourceColumn: Objectif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Public_Cible
+		dataType: string
+		lineageTag: 86603bf8-1e02-43be-b852-77ea0b2c961d
+		summarizeBy: none
+		sourceColumn: Public_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Début
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04f9f42a-6d4f-4ca4-af4b-1df4fd82b6cd
+		summarizeBy: none
+		sourceColumn: Date_Début
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Fin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8031707a-bf0c-4dfd-a9c6-5e9ce3b869e4
+		summarizeBy: none
+		sourceColumn: Date_Fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 616a4b45-8860-4530-b942-c15c549dd247
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2fe9f958-b2e1-4ea1-9b90-cb9ee69a6482
+		summarizeBy: sum
+		sourceColumn: Budget_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: 0941126f-2bf1-4298-8236-13100175ebf3
+		summarizeBy: sum
+		sourceColumn: Impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clics
+		dataType: int64
+		formatString: 0
+		lineageTag: 70e14292-1794-4466-a1d3-83b547b9f83b
+		summarizeBy: sum
+		sourceColumn: Clics
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f7dd22f-3c06-4d72-9ce3-416dcf3249dc
+		summarizeBy: sum
+		sourceColumn: Conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taux_Clic_%
+		dataType: double
+		lineageTag: f079695a-53cc-466d-8bc1-c40d2ca09abb
+		summarizeBy: sum
+		sourceColumn: Taux_Clic_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Taux_Conversion_%
+		dataType: double
+		lineageTag: 52eec81a-6cae-462c-829c-6b5e5943b723
+		summarizeBy: sum
+		sourceColumn: Taux_Conversion_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Encours_Généré_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3e27e38d-5596-47e3-a4f7-c74805b0913a
+		summarizeBy: sum
+		sourceColumn: Encours_Généré_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ROI
+		dataType: double
+		isHidden
+		lineageTag: 144e67c5-f7e4-4e51-80af-4b634188cb91
+		summarizeBy: sum
+		sourceColumn: ROI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ROAS
+		dataType: double
+		lineageTag: 883d661e-f968-4b2a-a702-430483b5f8c0
+		summarizeBy: sum
+		sourceColumn: ROAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut
+		dataType: string
+		lineageTag: 6f8667aa-15c5-4d1f-a29d-edaa05ab7e41
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Campagnes_Marketing = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Campagnes_Marketing_Sheet = Source{[Item="Campagnes_Marketing",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Campagnes_Marketing_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Campagne", type text}, {"Nom_Campagne", type text}, {"Canal", type text}, {"Objectif", type text}, {"Public_Cible", type text}, {"Date_Début", type date}, {"Date_Fin", type date}, {"Année", Int64.Type}, {"Budget_FCFA", Int64.Type}, {"Impressions", Int64.Type}, {"Clics", Int64.Type}, {"Conversions", Int64.Type}, {"Taux_Clic_%", type number}, {"Taux_Conversion_%", type number}, {"Encours_Généré_FCFA", Int64.Type}, {"ROI", type number}, {"ROAS", type number}, {"Statut", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

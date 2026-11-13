@@ -1,0 +1,34 @@
+table KPI_Global
+	lineageTag: 91e658d7-b5b0-4b6c-9834-e90ea595690c
+
+	column Indicateur
+		dataType: string
+		lineageTag: 9f4d9f27-c579-4e5a-8814-21abeaddf627
+		summarizeBy: none
+		sourceColumn: Indicateur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur
+		dataType: double
+		lineageTag: 918d8447-906d-4e78-839e-c4fd44033433
+		summarizeBy: sum
+		sourceColumn: Valeur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition KPI_Global = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    KPI_Global_Sheet = Source{[Item="KPI_Global",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(KPI_Global_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Indicateur", type text}, {"Valeur", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

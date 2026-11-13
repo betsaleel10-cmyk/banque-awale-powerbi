@@ -1,0 +1,139 @@
+table Réclamations
+	lineageTag: b7bd24b9-d431-4203-95d3-b61c0b11b0fc
+
+	/// Nombre total de réclamations clients enregistrées.
+	measure 'Nombre de Réclamations' = COUNTROWS('Réclamations')
+		formatString: #,##0
+		lineageTag: 9be58865-351c-4883-a327-c483ea6bd8e4
+
+	/// Somme des montants remboursés suite à réclamation.
+	measure 'Montant Remboursé Total' = SUM('Réclamations'[Montant_Remboursé_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 66e6307b-b83f-41ea-bcb4-4bd11b99332f
+
+	/// Part des réclamations résolues parmi le total.
+	measure 'Taux de Réclamations Résolues' = DIVIDE(CALCULATE(COUNTROWS('Réclamations'), 'Réclamations'[Statut_Réclamation] = "Résolue"), COUNTROWS('Réclamations'))
+		formatString: 0.0%
+		lineageTag: 844f74ad-e70d-4768-93e9-b9480c4ec27d
+
+	column ID_Réclamation
+		dataType: string
+		isHidden
+		lineageTag: 8098468a-5db9-4fd8-b56a-d5e8304343f6
+		summarizeBy: none
+		sourceColumn: ID_Réclamation
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Opération
+		dataType: string
+		isHidden
+		lineageTag: 516f89c9-3798-4280-a959-b8e1c8dc6bbb
+		summarizeBy: none
+		sourceColumn: ID_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Détail
+		dataType: string
+		isHidden
+		lineageTag: 0896c73c-0aac-44f7-b5e4-1177bb23bf65
+		summarizeBy: none
+		sourceColumn: ID_Détail
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Produit
+		dataType: string
+		isHidden
+		lineageTag: 8faf3a73-822f-4c08-8024-3e678ae33ec6
+		summarizeBy: none
+		sourceColumn: ID_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Client
+		dataType: string
+		isHidden
+		lineageTag: 29f78379-9882-437c-a541-ed5d0301d207
+		summarizeBy: none
+		sourceColumn: ID_Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Agence
+		dataType: string
+		isHidden
+		lineageTag: 8792aefd-33ea-489f-95a4-2f811c295508
+		summarizeBy: none
+		sourceColumn: ID_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Réclamation
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c7ea37b1-f18e-4146-89b3-38291c1d1d6e
+		summarizeBy: none
+		sourceColumn: Date_Réclamation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Motif_Réclamation
+		dataType: string
+		lineageTag: 6e80b996-c5ce-476f-8aff-1c8fd3182c45
+		summarizeBy: none
+		sourceColumn: Motif_Réclamation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantité_Concernée
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b1fa344-27d1-485a-a17c-9d70121b19a3
+		summarizeBy: sum
+		sourceColumn: Quantité_Concernée
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut_Réclamation
+		dataType: string
+		lineageTag: bfb2a2ce-c375-4aac-b307-4e6ac993cfcd
+		summarizeBy: none
+		sourceColumn: Statut_Réclamation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Remboursé_FCFA
+		dataType: double
+		isHidden
+		lineageTag: 19c7f04d-204c-4789-84c0-1da8050b515d
+		summarizeBy: sum
+		sourceColumn: Montant_Remboursé_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Régularisation_Encours
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 979d3cf9-909b-4136-808c-271c589eb7aa
+		summarizeBy: none
+		sourceColumn: Régularisation_Encours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Réclamations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Réclamations_Sheet = Source{[Item="Réclamations",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Réclamations_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Réclamation", type text}, {"ID_Opération", type text}, {"ID_Détail", type text}, {"ID_Produit", type text}, {"ID_Client", type text}, {"ID_Agence", type text}, {"Date_Réclamation", type date}, {"Motif_Réclamation", type text}, {"Quantité_Concernée", Int64.Type}, {"Statut_Réclamation", type text}, {"Montant_Remboursé_FCFA", type number}, {"Régularisation_Encours", type logical}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,105 @@
+table Contrôles_Agences
+	lineageTag: 9561d1c3-0b4f-4fa5-ab93-8f15c88837d7
+
+	column ID_Contrôle
+		dataType: string
+		isHidden
+		lineageTag: 46c216d6-cd8c-4d79-baf5-f7871eb937a2
+		summarizeBy: none
+		sourceColumn: ID_Contrôle
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Agence
+		dataType: string
+		isHidden
+		lineageTag: 79cdb09c-86fc-4c81-b05b-2248cb6b56be
+		summarizeBy: none
+		sourceColumn: ID_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Produit
+		dataType: string
+		isHidden
+		lineageTag: b511c266-a40f-4aa1-be0d-ec656f844b47
+		summarizeBy: none
+		sourceColumn: ID_Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Contrôle
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59e738c0-117d-4b5e-afcb-49aa97b7da94
+		summarizeBy: none
+		sourceColumn: Date_Contrôle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solde_Théorique
+		dataType: int64
+		formatString: 0
+		lineageTag: e0c2b01b-192c-4b17-a801-c1470270e241
+		summarizeBy: sum
+		sourceColumn: Solde_Théorique
+
+		annotation SummarizationSetBy = Automatic
+
+	column Solde_Constaté
+		dataType: int64
+		formatString: 0
+		lineageTag: d3f57f88-df2d-4313-a946-cb6d10f9eab6
+		summarizeBy: sum
+		sourceColumn: Solde_Constaté
+
+		annotation SummarizationSetBy = Automatic
+
+	column Écart
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e0bf3cc-e367-4e22-93f8-a050a3fa0b2d
+		summarizeBy: sum
+		sourceColumn: Écart
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur_Écart_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 82368628-f50a-479f-b05e-6180a36acbdb
+		summarizeBy: sum
+		sourceColumn: Valeur_Écart_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Auditeur
+		dataType: string
+		isHidden
+		lineageTag: b2f858ec-26ff-4e03-aca6-1ef979122485
+		summarizeBy: none
+		sourceColumn: ID_Auditeur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commentaire
+		dataType: string
+		lineageTag: 8b34db52-c252-4e76-a5e8-d07c7af784c7
+		summarizeBy: none
+		sourceColumn: Commentaire
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contrôles_Agences = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Contrôles_Agences_Sheet = Source{[Item="Contrôles_Agences",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Contrôles_Agences_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Contrôle", type text}, {"ID_Agence", type text}, {"ID_Produit", type text}, {"Date_Contrôle", type date}, {"Solde_Théorique", Int64.Type}, {"Solde_Constaté", Int64.Type}, {"Écart", Int64.Type}, {"Valeur_Écart_FCFA", Int64.Type}, {"ID_Auditeur", type text}, {"Commentaire", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

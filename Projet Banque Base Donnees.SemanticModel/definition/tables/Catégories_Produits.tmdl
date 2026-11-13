@@ -1,0 +1,51 @@
+table Catégories_Produits
+	lineageTag: a5a451ca-af21-4619-8c73-e59b6e74621d
+
+	column ID_Catégorie
+		dataType: string
+		isHidden
+		lineageTag: fb5d8589-59a1-458a-9fe0-4304f736eed3
+		summarizeBy: none
+		sourceColumn: ID_Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Catégorie
+		dataType: string
+		lineageTag: 7ae16011-b1bc-42d4-ae9a-4cacc47c7d54
+		summarizeBy: none
+		sourceColumn: Nom_Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nb_Produits
+		dataType: int64
+		formatString: 0
+		lineageTag: cc13b0bf-e84e-48f1-8667-b0158eb9f9b7
+		summarizeBy: none
+		sourceColumn: Nb_Produits
+
+		annotation SummarizationSetBy = Automatic
+
+	column Encours_Généré_FCFA
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dd4d15c-97b0-4f8b-a7df-1376cc61b3b1
+		summarizeBy: none
+		sourceColumn: Encours_Généré_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Catégories_Produits = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Catégories_Produits_Sheet = Source{[Item="Catégories_Produits",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Catégories_Produits_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Catégorie", type text}, {"Nom_Catégorie", type text}, {"Nb_Produits", Int64.Type}, {"Encours_Généré_FCFA", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

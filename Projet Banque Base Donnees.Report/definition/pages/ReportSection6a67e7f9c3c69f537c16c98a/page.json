@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection6a67e7f9c3c69f537c16c98a",
+  "displayName": "Produits Financiers & Encours",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

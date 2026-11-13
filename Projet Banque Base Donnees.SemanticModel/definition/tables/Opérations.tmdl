@@ -1,0 +1,337 @@
+table Opérations
+	lineageTag: eddc9945-8ab2-4fde-a738-aecc2e8e94c0
+
+	/// Nombre total de lignes d'opérations bancaires enregistrées.
+	measure 'Nombre Opérations' = COUNTROWS('Opérations')
+		formatString: #,##0
+		lineageTag: 4a20a657-6be5-4b03-ba85-e56d137bbc71
+
+	/// Somme des montants nets des opérations, en Francs CFA.
+	measure 'Montant Net Total' = SUM('Opérations'[Montant_Net_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 38e635ea-2c8f-4d00-bc02-2534e49786fa
+
+	/// Somme des montants bruts avant remise.
+	measure 'Montant Brut Total' = SUM('Opérations'[Montant_Brut_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 3f3dca6b-b94e-4308-8dd7-008c708a11f3
+
+	/// Marge totale dégagée sur l'ensemble des opérations.
+	measure 'Marge Totale' = SUM('Opérations'[Marge_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: 7e1e2f38-f538-4d53-ad29-8c9001f467a0
+
+	/// Marge totale rapportée au montant net total.
+	measure 'Marge Nette %' = DIVIDE([Marge Totale], [Montant Net Total])
+		formatString: 0.0%
+		lineageTag: dc415d97-9960-47b1-b89c-d73f854fe3d9
+
+	/// Montant net moyen par opération.
+	measure 'Opération Moyenne' = DIVIDE([Montant Net Total], [Nombre Opérations])
+		formatString: #,##0" FCFA"
+		lineageTag: b3d5a9ac-76f4-4701-8c49-57f9fc5f0a0f
+
+	/// Part des opérations annulées parmi le total.
+	measure 'Taux Annulation' = DIVIDE(CALCULATE(COUNTROWS('Opérations'), 'Opérations'[Statut_Opération] = "Annulée"), [Nombre Opérations])
+		formatString: 0.0%
+		lineageTag: a8ce83cd-8672-49b9-9192-d33118e74577
+
+	/// Encours généré par les opérations exécutées.
+	measure 'Encours Généré Total' = SUM('Opérations'[Encours_Généré_FCFA])
+		formatString: #,##0" FCFA"
+		lineageTag: e34870d8-4853-47d1-98a6-ab126d9602b0
+
+	column ID_Opération
+		dataType: string
+		isHidden
+		lineageTag: 36e8c2af-a5c8-4fb4-84e9-d54249478d8c
+		summarizeBy: none
+		sourceColumn: ID_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Opération
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0146c792-55ee-48aa-b4b4-be624d1110cc
+		summarizeBy: none
+		sourceColumn: Date_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column Heure_Opération
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: e2edd039-1dcb-4223-920e-5f23bcee3bd5
+		summarizeBy: none
+		sourceColumn: Heure_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Client
+		dataType: string
+		isHidden
+		lineageTag: 8deae7e3-0f52-4db1-aa5c-327739f4d51f
+		summarizeBy: none
+		sourceColumn: ID_Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Employé_Conseiller
+		dataType: string
+		isHidden
+		lineageTag: bdf5e711-333e-437d-8e9d-8f937da7d0bd
+		summarizeBy: none
+		sourceColumn: ID_Employé_Conseiller
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Agence
+		dataType: string
+		isHidden
+		lineageTag: 2ca50ad4-ac3b-4b42-95fc-f4265200c6f1
+		summarizeBy: none
+		sourceColumn: ID_Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal_Opération
+		dataType: string
+		lineageTag: 73bc7c7f-0592-44d4-bd51-366d5c15aa23
+		summarizeBy: none
+		sourceColumn: Canal_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mode_Règlement
+		dataType: string
+		lineageTag: 8768032a-d8cb-4c17-96f5-c3d2e3c1ca8b
+		summarizeBy: none
+		sourceColumn: Mode_Règlement
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Offre_Promo
+		dataType: string
+		isHidden
+		lineageTag: d7be915f-e471-4a78-87f0-9ffaec453438
+		summarizeBy: none
+		sourceColumn: ID_Offre_Promo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut_Opération
+		dataType: string
+		lineageTag: 2d11d024-72d1-4aae-81a5-02067bb80b2c
+		summarizeBy: none
+		sourceColumn: Statut_Opération
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nb_Produits
+		dataType: int64
+		formatString: 0
+		lineageTag: b88ce1be-101b-4d51-9de2-97eafce9091b
+		summarizeBy: sum
+		sourceColumn: Nb_Produits
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Brut_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b582889-cc35-4053-9cc3-a16d8cb4dae6
+		summarizeBy: sum
+		sourceColumn: Montant_Brut_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Net_FCFA
+		dataType: double
+		isHidden
+		lineageTag: feedc2a5-abdc-42c3-8e89-9cec7c367f3c
+		summarizeBy: sum
+		sourceColumn: Montant_Net_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_HT_FCFA
+		dataType: double
+		isHidden
+		lineageTag: bc223591-b028-4416-8dc0-372339a6c6eb
+		summarizeBy: sum
+		sourceColumn: Montant_HT_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TVA_Totale_FCFA
+		dataType: double
+		isHidden
+		lineageTag: 783020a3-1e07-434d-8f26-f2be149cf3eb
+		summarizeBy: sum
+		sourceColumn: TVA_Totale_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coût_Total_FCFA
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6bcd0559-2c24-417e-8e02-e2b9a3540d1f
+		summarizeBy: sum
+		sourceColumn: Coût_Total_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marge_FCFA
+		dataType: double
+		isHidden
+		lineageTag: a1de80f8-e9e2-48a1-bb18-146fa6ee2cb1
+		summarizeBy: sum
+		sourceColumn: Marge_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Remise_Totale_FCFA
+		dataType: double
+		isHidden
+		lineageTag: 16c6c960-6d5d-4086-9256-4ee3477485a8
+		summarizeBy: sum
+		sourceColumn: Remise_Totale_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_%
+		dataType: double
+		lineageTag: de779f11-9285-41ce-b9ac-0702257f4ab9
+		summarizeBy: sum
+		sourceColumn: Marge_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_Réalisée_FCFA
+		dataType: double
+		isHidden
+		lineageTag: 5aa7a391-d385-466a-bfba-d0555849ea24
+		summarizeBy: sum
+		sourceColumn: Marge_Réalisée_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Encours_Généré_FCFA
+		dataType: double
+		isHidden
+		lineageTag: f00e9b4d-41f9-4e1d-a175-705e768f3660
+		summarizeBy: sum
+		sourceColumn: Encours_Généré_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d224b47-c344-4e12-b0ca-b46fc666a0ac
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 09403d2d-994a-456e-b15a-8ccc31249878
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 82339053-2bb1-40d7-acb9-6e262c000e48
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Mois
+		dataType: string
+		lineageTag: 4a0e6d3c-0315-4abd-b275-0c164964db12
+		summarizeBy: none
+		sourceColumn: Nom_Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semaine
+		dataType: int64
+		formatString: 0
+		lineageTag: c46fb74e-a96e-457e-85ea-8d07edc78011
+		summarizeBy: sum
+		sourceColumn: Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jour
+		dataType: int64
+		formatString: 0
+		lineageTag: c89106b5-193e-4c10-870e-856fa42820fa
+		summarizeBy: sum
+		sourceColumn: Jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jour_Semaine
+		dataType: string
+		lineageTag: 81996077-577f-446a-bec9-c20376b86ebb
+		summarizeBy: none
+		sourceColumn: Jour_Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_End
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: faa3c0da-9888-4001-a590-310c44308150
+		summarizeBy: none
+		sourceColumn: Week_End
+
+		annotation SummarizationSetBy = Automatic
+
+	column Période_Journée
+		dataType: string
+		lineageTag: ca2ba049-a8da-4f30-b931-79d8e3156e03
+		summarizeBy: none
+		sourceColumn: Période_Journée
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Opérations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    Opérations_Sheet = Source{[Item="Opérations",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Opérations_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Opération", type text}, {"Date_Opération", type date}, {"Heure_Opération", type time}, {"ID_Client", type text}, {"ID_Employé_Conseiller", type text}, {"ID_Agence", type text}, {"Canal_Opération", type text}, {"Mode_Règlement", type text}, {"ID_Offre_Promo", type text}, {"Statut_Opération", type text}, {"Nb_Produits", Int64.Type}, {"Montant_Brut_FCFA", Int64.Type}, {"Montant_Net_FCFA", type number}, {"Montant_HT_FCFA", type number}, {"TVA_Totale_FCFA", type number}, {"Coût_Total_FCFA", Int64.Type}, {"Marge_FCFA", type number}, {"Remise_Totale_FCFA", type number}, {"Marge_%", type number}, {"Marge_Réalisée_FCFA", type number}, {"Encours_Généré_FCFA", type number}, {"Année", Int64.Type}, {"Trimestre", Int64.Type}, {"Mois", Int64.Type}, {"Nom_Mois", type text}, {"Semaine", Int64.Type}, {"Jour", Int64.Type}, {"Jour_Semaine", type text}, {"Week_End", type logical}, {"Période_Journée", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

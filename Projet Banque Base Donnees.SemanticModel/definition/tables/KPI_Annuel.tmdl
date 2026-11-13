@@ -1,0 +1,93 @@
+table KPI_Annuel
+	lineageTag: c2196fcc-2abe-4a7f-b83b-73ecf7dbdb73
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: c0c04ee5-e768-46a3-af50-411c16b41dae
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Encours_Réalisé_FCFA
+		dataType: double
+		lineageTag: 62b2d0d3-6579-4873-a103-742326c707c3
+		summarizeBy: sum
+		sourceColumn: Encours_Réalisé_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_Réalisée_FCFA
+		dataType: double
+		lineageTag: 4b5d293f-5661-4da6-b940-5d154e50840e
+		summarizeBy: sum
+		sourceColumn: Marge_Réalisée_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_Nette_%
+		dataType: double
+		lineageTag: 6c38570d-bdde-47df-921b-861ca92bd303
+		summarizeBy: sum
+		sourceColumn: Marge_Nette_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nombre_Opérations
+		dataType: int64
+		formatString: 0
+		lineageTag: e467ba55-47c3-47b5-83cd-e2e0a32d79b0
+		summarizeBy: sum
+		sourceColumn: Nombre_Opérations
+
+		annotation SummarizationSetBy = Automatic
+
+	column Opération_Moyenne_FCFA
+		dataType: double
+		lineageTag: 788274ef-606f-41fc-a6ed-3724c9bbf164
+		summarizeBy: sum
+		sourceColumn: Opération_Moyenne_FCFA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Clients_Actifs
+		dataType: int64
+		formatString: 0
+		lineageTag: 47af894a-0cb4-4189-b1c5-90ca564c8f92
+		summarizeBy: sum
+		sourceColumn: Clients_Actifs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taux_Réclamation_%
+		dataType: double
+		lineageTag: 959c85f2-4e0a-474f-b5e3-d341eb7ed089
+		summarizeBy: sum
+		sourceColumn: Taux_Réclamation_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition KPI_Annuel = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(CheminSource), null, true),
+				    KPI_Annuel_Sheet = Source{[Item="KPI_Annuel",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(KPI_Annuel_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Année", Int64.Type}, {"Encours_Réalisé_FCFA", type number}, {"Marge_Réalisée_FCFA", type number}, {"Marge_Nette_%", type number}, {"Nombre_Opérations", Int64.Type}, {"Opération_Moyenne_FCFA", type number}, {"Clients_Actifs", Int64.Type}, {"Taux_Réclamation_%", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
