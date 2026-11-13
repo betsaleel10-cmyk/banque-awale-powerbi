@@ -15,12 +15,13 @@ visuals.push(V.slicer(1728, 62, 168, 76, 'Réclamations', 'Statut_Réclamation',
 
 visuals.push(V.divider(24, 148, 1872, 1));
 
-const kpiY = 160, kpiW = 450, kpiH = 110, kpiGap = 16;
+const kpiY = 160, kpiW = 361, kpiH = 110, kpiGap = 16;
 const kx = i => 24 + i * (kpiW + kpiGap);
 visuals.push(V.kpiCard(kx(0), kpiY, kpiW, kpiH, 'Réclamations', 'Nombre de Réclamations', 'Réclamations Enregistrées', V.COLORS.red));
 visuals.push(V.kpiCard(kx(1), kpiY, kpiW, kpiH, 'Réclamations', 'Montant Remboursé Total', 'Montant Remboursé Total (FCFA)', V.COLORS.gold));
 visuals.push(V.kpiCard(kx(2), kpiY, kpiW, kpiH, 'Réclamations', 'Taux de Réclamations Résolues', 'Réclamations Résolues (%)', V.COLORS.green));
 visuals.push(V.kpiCard(kx(3), kpiY, kpiW, kpiH, 'Règlements', 'Taux de Règlements Réglés', 'Règlements Aboutis (%)', V.COLORS.navy));
+visuals.push(V.kpiCard(kx(4), kpiY, kpiW, kpiH, 'Réclamations', 'Nombre de Réclamations Évol. %', 'Évolution Réclamations vs N-1', V.COLORS.red));
 
 const row1Y = 310, row1H = 420;
 visuals.push(V.barChart(24, row1Y, 1000, row1H, 'Réclamations', 'Motif_Réclamation', 'Réclamations', 'Nombre de Réclamations',

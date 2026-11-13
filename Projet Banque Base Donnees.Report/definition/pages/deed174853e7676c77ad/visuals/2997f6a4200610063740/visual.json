@@ -47,6 +47,20 @@
               },
               "queryRef": "Opérations.Montant Net Total",
               "nativeQueryRef": "Montant Net Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opérations"
+                    }
+                  },
+                  "Property": "Montant Net Total N-1"
+                }
+              },
+              "queryRef": "Opérations.Montant Net Total N-1",
+              "nativeQueryRef": "Montant Net Total N-1"
             }
           ]
         }
@@ -138,7 +152,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
@@ -160,7 +181,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Évolution Mensuelle de l''Encours Net (FCFA)'"
+                  "Value": "'Montant Net Mensuel — Année N vs N-1 (FCFA)'"
                 }
               }
             },

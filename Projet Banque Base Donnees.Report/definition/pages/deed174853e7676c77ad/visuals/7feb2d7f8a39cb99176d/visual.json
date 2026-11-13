@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Agences"
+                      "Entity": "Opérations"
                     }
                   },
-                  "Property": "Nombre Agences"
+                  "Property": "Montant Net Total Évol. %"
                 }
               },
-              "queryRef": "Agences.Nombre Agences",
-              "nativeQueryRef": "Nombre Agences"
+              "queryRef": "Opérations.Montant Net Total Évol. %",
+              "nativeQueryRef": "Montant Net Total Évol. %"
             }
           ]
         }
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Agences du Réseau'"
+                  "Value": "'Évolution Montant Net vs N-1'"
                 }
               }
             },

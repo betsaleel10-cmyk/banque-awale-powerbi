@@ -176,7 +176,7 @@ function lineChart(x, y, w, h, table, categoryTable, categoryCol, measures, opts
     objects: {
       categoryAxis: [prop({ show: L.bool(true), fontSize: L.num(9), labelColor: L.color(COLORS.body) })],
       valueAxis: [prop({ show: L.bool(opts.showValueAxis ?? true), fontSize: L.num(9), labelColor: L.color(COLORS.body) })],
-      legend: [prop({ show: L.bool(measures.length > 1) })],
+      legend: [prop({ show: L.bool(measures.length > 1), position: L.str('Top') })],
       dataPoint: opts.colors ? [prop({})] : undefined,
     },
     visualContainerObjects: {

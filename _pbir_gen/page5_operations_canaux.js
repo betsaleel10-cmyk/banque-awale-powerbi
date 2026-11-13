@@ -15,16 +15,17 @@ visuals.push(V.slicer(1728, 62, 168, 76, 'Opérations', 'Canal_Opération', { he
 
 visuals.push(V.divider(24, 148, 1872, 1));
 
-const kpiY = 160, kpiW = 450, kpiH = 110, kpiGap = 16;
+const kpiY = 160, kpiW = 361, kpiH = 110, kpiGap = 16;
 const kx = i => 24 + i * (kpiW + kpiGap);
 visuals.push(V.kpiCard(kx(0), kpiY, kpiW, kpiH, 'Opérations', 'Nombre Opérations', "Nombre d'Opérations", V.COLORS.navy));
 visuals.push(V.kpiCard(kx(1), kpiY, kpiW, kpiH, 'Opérations', 'Montant Net Total', 'Montant Net Total (FCFA)', V.COLORS.navy));
 visuals.push(V.kpiCard(kx(2), kpiY, kpiW, kpiH, 'Opérations', 'Opération Moyenne', 'Opération Moyenne (FCFA)', V.COLORS.gold));
 visuals.push(V.kpiCard(kx(3), kpiY, kpiW, kpiH, 'Opérations', 'Taux Annulation', "Taux d'Annulation (%)", V.COLORS.red));
+visuals.push(V.kpiCard(kx(4), kpiY, kpiW, kpiH, 'Opérations', 'Nombre Opérations Évol. %', 'Évolution Opérations vs N-1', V.COLORS.gold));
 
 visuals.push(V.lineChart(24, 286, 1872, 280, 'Opérations', 'Calendrier', 'AnnéeMois',
-  [{ table: 'Opérations', name: 'Nombre Opérations' }],
-  { title: "Volume Mensuel d'Opérations" }));
+  [{ table: 'Opérations', name: 'Nombre Opérations' }, { table: 'Opérations', name: 'Nombre Opérations N-1' }],
+  { title: "Volume Mensuel d'Opérations — Année N vs N-1" }));
 
 const gY1 = 582, gY2 = 828, gH1 = 230, gH2 = 210, gW = 924, gGap = 24;
 visuals.push(V.columnChart(24, gY1, gW, gH1, 'Opérations', 'Canal_Opération', 'Opérations', 'Nombre Opérations',

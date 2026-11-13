@@ -47,6 +47,20 @@
               },
               "queryRef": "Opérations.Nombre Opérations",
               "nativeQueryRef": "Nombre Opérations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opérations"
+                    }
+                  },
+                  "Property": "Nombre Opérations N-1"
+                }
+              },
+              "queryRef": "Opérations.Nombre Opérations N-1",
+              "nativeQueryRef": "Nombre Opérations N-1"
             }
           ]
         }
@@ -138,7 +152,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             }
@@ -160,7 +181,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Volume Mensuel d''Opérations'"
+                  "Value": "'Volume Mensuel d''Opérations — Année N vs N-1'"
                 }
               }
             },

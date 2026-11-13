@@ -75,6 +75,20 @@
               },
               "queryRef": "Opérations.Marge Nette %",
               "nativeQueryRef": "Marge Nette %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Opérations"
+                    }
+                  },
+                  "Property": "Montant Net Total Évol. %"
+                }
+              },
+              "queryRef": "Opérations.Montant Net Total Évol. %",
+              "nativeQueryRef": "Montant Net Total Évol. %"
             }
           ]
         }
