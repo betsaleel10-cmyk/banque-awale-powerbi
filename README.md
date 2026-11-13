@@ -101,7 +101,8 @@ Projet Banques/
 │   └── StaticResources/RegisteredResources/
 │       └── BanqueAwaleTheme-*.json        # Thème personnalisé (bleu marine / or)
 ├── _pbir_gen/                             # Scripts Node.js de génération du rapport (outil de dev)
-├── scripts/                               # Scripts Python de correction des données
+├── scripts/                               # Scripts Python (correction des données, export web)
+├── web/                                   # Tableau de bord web : page (index.html) et données exportées (data/)
 ├── docs/images/                           # Captures d'écran des pages du rapport
 └── README.md
 ```
@@ -257,6 +258,17 @@ Typographie Segoe UI, cartes et visuels sur fond blanc avec bordure `#E2E8F0` et
 
 ---
 
+## Version web
+
+Un tableau de bord web, consultable sans Power BI (Mac, téléphone), reprend l'essentiel du rapport :
+indicateurs de l'année avec évolution vs N-1, montant net mensuel N vs N-1 (ou cumulé), performance des 12 agences,
+opérations par canal, ROI des campagnes par objectif et réclamations par motif, avec un sélecteur d'année.
+
+- Lien : https://claude.ai/artifact/WgQntgvxQ9QtZNxYRfSiZq (privé tant qu'il n'est pas partagé depuis le menu Partager)
+- Page : `web/index.html` · Données : `web/data/*.json`, produites par `scripts/exporter_tableau_web.py`
+- Les données sont **figées** : après une modification de l'Excel, relancer l'export puis remplacer les fichiers dans le volet Sources du tableau de bord.
+- L'encours par catégorie de produit n'y figure pas (voir Limites connues).
+
 ## Conventions & choix techniques
 
 - **Nommage** : colonnes en `Snake_Case` (issues d'Excel), mesures en langage naturel (`Montant Net Total`)
@@ -268,6 +280,9 @@ Typographie Segoe UI, cartes et visuels sur fond blanc avec bordure `#E2E8F0` et
 
 - `Objectifs_Commerciaux.ID_Cible` référence soit une agence, soit un employé selon `Type_Cible` : il n'existe donc
   pas de relation directe vers `Agences`. Les analyses d'objectifs se font par `Type_Cible`, `Année` et `Trimestre`.
+- **Encours incohérents** : `Produits_Financiers.Encours_Actuel_FCFA` contient des valeurs de 11 à 1 867 (plutôt des nombres
+  de souscriptions que des FCFA), alors que la feuille `Encours` totalise ~188 Md FCFA et `KPI_Global` 2,26 Md. Les visuels
+  « Encours Actuel par Catégorie » sont donc à interpréter avec prudence tant que ces colonnes ne sont pas clarifiées.
 - `Détails_Opérations` n'a pas de relation directe vers `Opérations` (elle transite par `Émissions_Instruments`).
 - Sur la page *Produits & Encours*, le filtre `Année` n'agit que sur les visuels basés sur `Encours` :
   l'« Encours Actuel » de `Produits_Financiers` est une photo à l'instant T, non historisée.
@@ -292,6 +307,7 @@ Les corrections apportées depuis sont scriptées dans [`scripts/`](scripts/) (P
 
 | Script | Rôle |
 |---|---|
+| `exporter_tableau_web.py` | Exporte les agrégats du tableau de bord web dans `web/data/` (5 fichiers JSON). |
 | `recalibrer_campagnes.py` | Remet budgets, entonnoir (impressions → conversions), encours généré et ROI des campagnes à l'échelle de la banque. S'exécute une seule fois (garde-fou dans `Paramètres`). |
 
 ### Modifier le rapport

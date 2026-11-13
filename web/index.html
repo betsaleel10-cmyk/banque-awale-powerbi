@@ -1,0 +1,568 @@
+<meta name="dash-one-writer">
+<style>
+  .bk { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .bk-head { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: flex-end; justify-content: space-between; }
+  .bk-head > div { min-width: 0; flex: 1 1 22rem; }
+  .bk-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .bk-lede { margin: var(--cds-gap-sm) 0 0; color: var(--color-fg-muted); max-width: 70ch; line-height: 1.5; }
+  .bk-lede b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .bk-year { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .bk-year select { min-width: 7rem; }
+
+  .bk-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--cds-gap-md); }
+  .bk-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .bk-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .bk-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .bk-kpi-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); align-items: baseline; font-variant-numeric: tabular-nums; }
+  .bk-delta { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+  .bk-delta.is-good { color: var(--color-ok); }
+  .bk-delta.is-bad { color: var(--color-bad); }
+  .bk-delta.is-flat { color: var(--color-fg-muted); }
+
+  .bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--cds-gap-lg); }
+  .bk-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .bk-card.is-wide { grid-column: 1 / -1; }
+  .bk-card h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .bk-sub { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+  .bk-row { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; justify-content: space-between; }
+  .bk-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .bk-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .bk-sw { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .bk-sw.is-n { background: var(--bk-c0); }
+  .bk-sw.is-n1 { background: var(--cds-chart-muted); }
+  .bk-toggle { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+  .bk-toggle button { font: inherit; font-size: var(--cds-font-size-caption); border: 0; background: transparent; color: var(--color-fg-muted); padding: 4px 10px; cursor: pointer; }
+  .bk-toggle button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .bk-toggle button:focus-visible { outline: 2px solid var(--bk-c0); outline-offset: -2px; }
+
+  .bk-chart { position: relative; min-height: 240px; }
+  .bk-chart.is-tall { min-height: 300px; }
+  .bk-chart svg { display: block; overflow: visible; }
+  .bk-chart .tick text, .bk-axis-label { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .bk-chart .domain { stroke: var(--cds-chart-axis); }
+  .bk-chart .tick line { stroke: var(--cds-chart-grid); }
+  .bk-val { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; font-family: var(--font-anthropic-sans); }
+  .bk-cat { fill: var(--color-fg); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .bk-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); line-height: 1.5; white-space: nowrap; z-index: 2; font-variant-numeric: tabular-nums; }
+  .bk-tip b { font-weight: var(--cds-font-weight-medium); }
+  .bk-tip .muted { color: var(--cds-text-secondary); }
+  .bk-fail { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; }
+
+  .bk-tablewrap { overflow-x: auto; }
+  .bk-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+  .bk-table th { text-align: left; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .bk-table td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: middle; white-space: nowrap; }
+  .bk-table th.num, .bk-table td.num { text-align: right; }
+  .bk-table tr:last-child td { border-bottom: 0; }
+  .bk-ville { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .bk-barcell { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  .bk-minibar { height: 6px; border-radius: 3px; background: var(--bk-c0); opacity: .8; }
+
+  .bk-notes { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; }
+  .bk-notes summary { cursor: pointer; color: var(--color-fg); }
+  .bk-notes ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; max-width: 80ch; display: flex; flex-direction: column; gap: 4px; }
+  [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="bk" id="tableau">
+  <header class="bk-head" id="entete">
+    <div>
+      <h1 class="bk-title">Banque Awalé CI · Tableau de bord de direction</h1>
+      <p class="bk-lede" data-when="n1">En <b data-draw="kpi" data-k="annee" data-source="kpi" data-field="annee" data-row="0">—</b>, le montant net des opérations atteint <b data-draw="kpi" data-k="montant_net" data-source="kpi" data-field="montant_net" data-row="0">—</b>, <span data-draw="sens" data-k="evol_montant">—</span> <b data-draw="kpi" data-k="evol_montant_abs" data-source="kpi" data-field="evol_montant" data-row="0">—</b> par rapport à l'année précédente. L'agence <b data-draw="top" data-source="agences" data-field="agence" data-row="0">—</b> arrive en tête du réseau.</p>
+      <p class="bk-lede" data-when="first" hidden>En <b data-draw="kpi" data-k="annee" data-source="kpi" data-field="annee" data-row="0">—</b>, première année de la période, le montant net des opérations atteint <b data-draw="kpi" data-k="montant_net" data-source="kpi" data-field="montant_net" data-row="0">—</b>. Aucune comparaison avec l'année précédente n'est possible. L'agence <b data-draw="top" data-source="agences" data-field="agence" data-row="0">—</b> arrive en tête du réseau.</p>
+    </div>
+    <label class="bk-year" for="choix-annee">Année
+      <select class="dash-select" id="choix-annee" data-draw="annee" aria-label="Année" data-source="activite_mensuelle"></select>
+    </label>
+  </header>
+
+  <section class="bk-kpis" id="indicateurs" aria-label="Indicateurs clés">
+    <div class="bk-kpi" id="kpi-montant">
+      <span class="bk-kpi-label">Montant net des opérations</span>
+      <span class="bk-kpi-value" data-draw="kpi" data-k="montant_net" data-source="kpi" data-field="montant_net" data-row="0">—</span>
+      <span class="bk-kpi-foot"><span class="bk-delta" data-draw="delta" data-k="evol_montant" data-sens="hausse-bonne" data-source="kpi" data-field="evol_montant" data-row="0">—</span> vs année précédente</span>
+    </div>
+    <div class="bk-kpi" id="kpi-marge">
+      <span class="bk-kpi-label">Marge nette</span>
+      <span class="bk-kpi-value" data-draw="kpi" data-k="marge_pct" data-source="kpi" data-field="marge_pct" data-row="0">—</span>
+      <span class="bk-kpi-foot"><span class="bk-delta" data-draw="delta" data-k="ecart_marge_pts" data-sens="hausse-bonne" data-source="kpi" data-field="ecart_marge_pts" data-row="0">—</span> vs année précédente</span>
+    </div>
+    <div class="bk-kpi" id="kpi-operations">
+      <span class="bk-kpi-label">Opérations enregistrées</span>
+      <span class="bk-kpi-value" data-draw="kpi" data-k="nb_operations" data-source="kpi" data-field="nb_operations" data-row="0">—</span>
+      <span class="bk-kpi-foot"><span class="bk-delta" data-draw="delta" data-k="evol_operations" data-sens="hausse-bonne" data-source="kpi" data-field="evol_operations" data-row="0">—</span> vs année précédente</span>
+    </div>
+    <div class="bk-kpi" id="kpi-annulation">
+      <span class="bk-kpi-label">Taux d'annulation</span>
+      <span class="bk-kpi-value" data-draw="kpi" data-k="taux_annulation" data-source="kpi" data-field="taux_annulation" data-row="0">—</span>
+      <span class="bk-kpi-foot"><span class="bk-delta" data-draw="delta" data-k="ecart_annulation_pts" data-sens="hausse-mauvaise" data-source="kpi" data-field="ecart_annulation_pts" data-row="0">—</span> vs année précédente</span>
+    </div>
+    <div class="bk-kpi" id="kpi-reclamations">
+      <span class="bk-kpi-label">Réclamations clients</span>
+      <span class="bk-kpi-value" data-draw="kpi" data-k="nb_reclamations" data-source="kpi" data-field="nb_reclamations" data-row="0">—</span>
+      <span class="bk-kpi-foot"><span class="bk-delta" data-draw="delta" data-k="evol_reclamations" data-sens="hausse-mauvaise" data-source="kpi" data-field="evol_reclamations" data-row="0">—</span> vs année précédente</span>
+    </div>
+    <div class="bk-kpi" id="kpi-resolution">
+      <span class="bk-kpi-label">Réclamations résolues</span>
+      <span class="bk-kpi-value" data-draw="kpi" data-k="taux_resolution" data-source="kpi" data-field="taux_resolution" data-row="0">—</span>
+      <span class="bk-kpi-foot"><span class="bk-delta" data-draw="delta" data-k="ecart_resolution_pts" data-sens="hausse-bonne" data-source="kpi" data-field="ecart_resolution_pts" data-row="0">—</span> vs année précédente</span>
+    </div>
+  </section>
+
+  <div class="bk-grid">
+    <section class="bk-card is-wide" id="evolution-mensuelle">
+      <div class="bk-row">
+        <h2>Montant net mensuel, année choisie et année précédente</h2>
+        <div class="bk-toggle" role="group" aria-label="Affichage de la courbe">
+          <button type="button" id="mode-mensuel" data-mode="mensuel" aria-pressed="true">Par mois</button>
+          <button type="button" id="mode-cumul" data-mode="cumul" aria-pressed="false">Cumul depuis janvier</button>
+        </div>
+      </div>
+      <div class="bk-legend"><span><i class="bk-sw is-n"></i>Année <b data-draw="kpi" data-k="annee" data-source="kpi" data-field="annee" data-row="0">—</b></span><span><i class="bk-sw is-n1"></i>Année précédente</span></div>
+      <div class="bk-chart is-tall" data-draw="courbe" data-source="mensuel"></div>
+    </section>
+
+    <section class="bk-card is-wide" id="agences">
+      <h2>Performance des 12 agences</h2>
+      <p class="bk-sub">Classées par montant net de l'année. L'évolution compare à la même agence l'année précédente.</p>
+      <div class="bk-tablewrap">
+        <table class="bk-table" data-source="agences" data-row-key="agence">
+          <thead><tr>
+            <th data-field="agence">Agence</th>
+            <th class="num" data-field="montant_net">Montant net</th>
+            <th class="num" data-field="evol">Évol. vs N-1</th>
+            <th class="num" data-field="marge_pct">Marge nette</th>
+            <th class="num" data-field="nb_operations">Opérations</th>
+          </tr></thead>
+          <tbody data-draw="table-agences"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bk-card" id="canaux">
+      <h2>Opérations par canal</h2>
+      <p class="bk-sub">Nombre d'opérations de l'année, avec l'évolution vs l'année précédente.</p>
+      <div class="bk-chart" data-draw="canaux" data-source="canaux"></div>
+    </section>
+
+    <section class="bk-card" id="campagnes">
+      <h2>ROI des campagnes marketing par objectif</h2>
+      <p class="bk-sub">(Revenu généré − budget) / budget, pondéré par le budget. 100 % signifie que chaque FCFA investi en rapporte deux.</p>
+      <div class="bk-chart" data-draw="campagnes" data-source="campagnes"></div>
+    </section>
+
+    <section class="bk-card is-wide" id="reclamations">
+      <h2>Réclamations par motif</h2>
+      <p class="bk-sub">Nombre de réclamations de l'année et part résolue.</p>
+      <div class="bk-chart" data-draw="motifs" data-source="motifs"></div>
+    </section>
+  </div>
+
+  <details class="bk-notes" id="notes">
+    <summary>Définitions et origine des données</summary>
+    <ul>
+      <li>Données synthétiques de la banque fictive Banque Awalé CI (2021-2025, FCFA), issues du fichier BanqueAwaleCI_Base_Donnees.xlsx. Les chiffres sont figés : ils changent seulement quand les fichiers sont remplacés.</li>
+      <li>Montant net : somme des montants nets de toutes les opérations, quel que soit leur statut. Marge nette : marge totale / montant net.</li>
+      <li>Taux d'annulation : opérations au statut « Annulée » / total des opérations. Les écarts de taux sont exprimés en points.</li>
+      <li>Les réclamations sont comptées à leur date de dépôt. Celles de janvier 2026, hors période, sont exclues.</li>
+      <li>ROI des campagnes : recalibré en novembre 2026 pour être cohérent avec la taille de la banque (budget annuel égal à 10 % de la marge, marge nette de 33,05 % appliquée à l'encours généré).</li>
+      <li>L'encours par catégorie de produit n'est pas affiché : dans la base, la colonne Encours_Actuel_FCFA contient des valeurs (11 à 1 867) qui ressemblent à des nombres de souscriptions plutôt qu'à des montants.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  /* ---------- Formats français ---------- */
+  const fr = d3.formatLocale({ decimal: ',', thousands: ' ', grouping: [3], currency: ['', ' FCFA'] });
+  const fInt = fr.format(',d');
+  const f1 = fr.format(',.1f');
+  const fPct = (v) => f1(v * 100) + ' %';
+  const fSignedPct = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v) * 100) + ' %';
+  const fSignedPts = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v) * 100) + ' pt';
+  const fFCFA = (v) => {
+    const a = Math.abs(v);
+    if (a >= 1e9) return f1(v / 1e9) + ' Md FCFA';
+    if (a >= 1e6) return f1(v / 1e6) + ' M FCFA';
+    if (a >= 1e3) return fInt(Math.round(v / 1e3)) + ' k FCFA';
+    return fInt(v) + ' FCFA';
+  };
+  const fFCFAaxe = (v) => {
+    const a = Math.abs(v);
+    if (a >= 1e9) return f1(v / 1e9) + ' Md';
+    if (a >= 1e6) return fInt(Math.round(v / 1e6)) + ' M';
+    if (a >= 1e3) return fInt(Math.round(v / 1e3)) + ' k';
+    return fInt(v);
+  };
+  const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const num = (v) => (v === null || v === undefined || v === '' ? 0 : Number(v));
+  const anneeChoisie = () => Number(dash.params().annee) || 2025;
+  const evol = (n, p) => (p ? (n - p) / p : null);
+
+  /* ---------- Calculs ---------- */
+  dash.calc('kpi', {
+    title: "Indicateurs de l'année choisie",
+    description: "Totaux de l'année choisie et de l'année précédente, calculés à partir de l'activité mensuelle.",
+    inputs: ['activite_mensuelle'],
+    fn: (activite) => {
+      const a = Number(dash.params().annee) || 2025;
+      const tot = (y, k) => activite.filter((r) => Number(r.annee) === y).reduce((s, r) => s + Number(r[k] || 0), 0);
+      const has = (y) => activite.some((r) => Number(r.annee) === y && Number(r.nb_operations) > 0);
+      const bloc = (y) => {
+        const mn = tot(y, 'montant_net'), mg = tot(y, 'marge'), no = tot(y, 'nb_operations'), na = tot(y, 'nb_annulees');
+        const nr = tot(y, 'nb_reclamations'), rs = tot(y, 'nb_resolues');
+        return { mn, mg, no, na, nr, rs, marge_pct: mn ? mg / mn : null, annul: no ? na / no : null, resol: nr ? rs / nr : null };
+      };
+      const n = bloc(a);
+      const p = has(a - 1) ? bloc(a - 1) : null;
+      const d = (x, y) => (p && y ? (x - y) / y : null);
+      const pts = (x, y) => (p && x !== null && y !== null ? x - y : null);
+      return [{
+        annee: a,
+        montant_net: n.mn,
+        montant_net_n1: p ? p.mn : null,
+        evol_montant: d(n.mn, p && p.mn),
+        marge_pct: n.marge_pct,
+        ecart_marge_pts: pts(n.marge_pct, p && p.marge_pct),
+        nb_operations: n.no,
+        evol_operations: d(n.no, p && p.no),
+        taux_annulation: n.annul,
+        ecart_annulation_pts: pts(n.annul, p && p.annul),
+        nb_reclamations: n.nr,
+        evol_reclamations: d(n.nr, p && p.nr),
+        taux_resolution: n.resol,
+        ecart_resolution_pts: pts(n.resol, p && p.resol),
+      }];
+    },
+  });
+
+  dash.calc('mensuel', {
+    title: 'Montant net mensuel, année choisie et précédente',
+    description: 'Montant net par mois et cumul depuis janvier, pour l\'année choisie (N) et la précédente (N-1).',
+    inputs: ['activite_mensuelle'],
+    fn: (activite) => {
+      const a = Number(dash.params().annee) || 2025;
+      const val = (y, m) => {
+        const r = activite.find((x) => Number(x.annee) === y && Number(x.mois) === m);
+        return r && Number(r.nb_operations) > 0 ? Number(r.montant_net) : null;
+      };
+      let cn = 0, cp = 0;
+      const out = [];
+      for (let m = 1; m <= 12; m++) {
+        const n = val(a, m), p = val(a - 1, m);
+        cn += n || 0; cp += p || 0;
+        out.push({ mois: m, montant_n: n, montant_n1: p, cumul_n: n === null ? null : cn, cumul_n1: p === null ? null : cp });
+      }
+      return out;
+    },
+  });
+
+  dash.calc('agences', {
+    title: "Agences de l'année choisie",
+    description: "Montant net, évolution vs l'année précédente, marge nette et nombre d'opérations par agence.",
+    inputs: ['agences_annuel'],
+    fn: (agences_annuel) => {
+      const a = Number(dash.params().annee) || 2025;
+      const prev = new Map(agences_annuel.filter((r) => Number(r.annee) === a - 1).map((r) => [r.agence, Number(r.montant_net)]));
+      const rows = agences_annuel.filter((r) => Number(r.annee) === a).map((r) => {
+        const mn = Number(r.montant_net), p = prev.get(r.agence);
+        return {
+          agence: r.agence, ville: r.ville, type_agence: r.type_agence,
+          montant_net: mn, montant_n1: p ?? null, evol: p ? (mn - p) / p : null,
+          marge_pct: mn ? Number(r.marge) / mn : null, nb_operations: Number(r.nb_operations),
+        };
+      });
+      return rows.sort((x, y) => y.montant_net - x.montant_net);
+    },
+  });
+
+  dash.calc('canaux', {
+    title: "Opérations par canal, année choisie",
+    description: "Nombre d'opérations par canal et évolution vs l'année précédente.",
+    inputs: ['canaux_annuel'],
+    fn: (canaux_annuel) => {
+      const a = Number(dash.params().annee) || 2025;
+      const prev = new Map(canaux_annuel.filter((r) => Number(r.annee) === a - 1).map((r) => [r.canal, Number(r.nb_operations)]));
+      return canaux_annuel.filter((r) => Number(r.annee) === a).map((r) => {
+        const n = Number(r.nb_operations), p = prev.get(r.canal);
+        return { canal: r.canal, nb_operations: n, evol: p ? (n - p) / p : null };
+      }).sort((x, y) => y.nb_operations - x.nb_operations);
+    },
+  });
+
+  dash.calc('campagnes', {
+    title: 'ROI des campagnes par objectif',
+    description: "(Revenu généré − budget) / budget, par objectif, pour les campagnes lancées l'année choisie.",
+    inputs: ['campagnes_objectif'],
+    fn: (campagnes_objectif) => {
+      const a = Number(dash.params().annee) || 2025;
+      return campagnes_objectif.filter((r) => Number(r.annee) === a).map((r) => {
+        const b = Number(r.budget), rv = Number(r.revenu);
+        return { objectif: r.objectif, nb_campagnes: Number(r.nb_campagnes), budget: b, revenu: rv, roi: b ? (rv - b) / b : null };
+      }).sort((x, y) => y.roi - x.roi);
+    },
+  });
+
+  dash.calc('motifs', {
+    title: 'Réclamations par motif',
+    description: "Nombre de réclamations par motif et part résolue, pour l'année choisie.",
+    inputs: ['reclamations_motif'],
+    fn: (reclamations_motif) => {
+      const a = Number(dash.params().annee) || 2025;
+      return reclamations_motif.filter((r) => Number(r.annee) === a).map((r) => {
+        const n = Number(r.nb_reclamations);
+        return { motif: r.motif, nb_reclamations: n, taux_resolution: n ? Number(r.nb_resolues) / n : null };
+      }).sort((x, y) => y.nb_reclamations - x.nb_reclamations);
+    },
+  });
+
+  /* ---------- Phrase d'ouverture : avec ou sans année précédente ---------- */
+  dash.onData(() => {
+    const k = dash.data('kpi');
+    const first = k.status === 'ok' && k.data && k.data[0] && k.data[0].evol_montant === null;
+    document.querySelectorAll('[data-when="n1"]').forEach((el) => { el.hidden = first; });
+    document.querySelectorAll('[data-when="first"]').forEach((el) => { el.hidden = !first; });
+    document.querySelectorAll('.bk').forEach((el) => { el.style.setProperty('--bk-c0', dash.colors[0]); });
+  });
+
+  /* ---------- Sélecteur d'année ---------- */
+  dash.draw('annee', (sel) => {
+    const g = dash.data('activite_mensuelle');
+    const ans = g.status === 'ok' ? [...new Set(g.data.map((r) => Number(r.annee)))].sort((x, y) => y - x) : [];
+    sel.replaceChildren(...ans.map((y) => new Option(String(y), String(y))));
+    sel.value = String(anneeChoisie());
+    sel.onchange = () => dash.setParams({ annee: Number(sel.value) });
+  });
+
+  /* ---------- Chiffres et évolutions ---------- */
+  const kpiRow = () => { const k = dash.data('kpi'); return k.status === 'ok' && k.data && k.data[0] ? k.data[0] : null; };
+
+  dash.draw('kpi', (el) => {
+    const r = kpiRow();
+    const key = el.dataset.k;
+    if (!r) { el.textContent = '—'; return; }
+    let v = key === 'evol_montant_abs' ? r.evol_montant : r[key];
+    if (v === null || v === undefined) { el.textContent = '—'; return; }
+    if (key === 'annee') el.textContent = String(v);
+    else if (key === 'montant_net') el.textContent = fFCFA(v);
+    else if (key === 'evol_montant_abs') el.textContent = f1(Math.abs(v) * 100) + ' %';
+    else if (/^(marge_pct|taux_)/.test(key)) el.textContent = fPct(v);
+    else el.textContent = fInt(v);
+  });
+
+  dash.draw('sens', (el) => {
+    const r = kpiRow();
+    const v = r ? r[el.dataset.k] : null;
+    el.textContent = v === null || v === undefined ? '—' : v >= 0 ? 'en hausse de' : 'en baisse de';
+  });
+
+  dash.draw('delta', (el) => {
+    const r = kpiRow();
+    const key = el.dataset.k;
+    const v = r ? r[key] : null;
+    el.classList.remove('is-good', 'is-bad', 'is-flat');
+    if (v === null || v === undefined) { el.textContent = '—'; el.classList.add('is-flat'); return; }
+    const isPts = /_pts$/.test(key);
+    el.textContent = isPts ? fSignedPts(v) : fSignedPct(v);
+    const seuil = isPts ? 0.0005 : 0.0005;
+    if (Math.abs(v) < seuil) { el.classList.add('is-flat'); return; }
+    const hausseBonne = el.dataset.sens === 'hausse-bonne';
+    el.classList.add((v > 0) === hausseBonne ? 'is-good' : 'is-bad');
+  });
+
+  dash.draw('top', (el) => {
+    const g = dash.data('agences');
+    el.textContent = g.status === 'ok' && g.data && g.data[0] ? g.data[0].agence : '—';
+  });
+
+  /* ---------- Outils de dessin ---------- */
+  const tooltip = (box) => {
+    let tip = box.querySelector('.bk-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'bk-tip'; tip.hidden = true; box.appendChild(tip); }
+    return {
+      show(html, x, y) {
+        tip.replaceChildren(...html);
+        tip.hidden = false;
+        const bw = box.clientWidth, tw = tip.offsetWidth;
+        tip.style.left = Math.max(0, Math.min(bw - tw, x + 12)) + 'px';
+        tip.style.top = Math.max(0, y - tip.offsetHeight - 8) + 'px';
+      },
+      hide() { tip.hidden = true; },
+    };
+  };
+  const line = (label, value, muted) => {
+    const d = document.createElement('div');
+    if (muted) d.className = 'muted';
+    const b = document.createElement('b'); b.textContent = value;
+    d.append(label + ' ', b);
+    return d;
+  };
+  const placeholder = (el, g) => {
+    if (g.status === 'ok') return false;
+    const d = document.createElement('div');
+    d.className = 'bk-fail';
+    d.textContent = g.status === 'error' ? 'Échec du chargement' : '—';
+    el.replaceChildren(d);
+    return true;
+  };
+  const prefersMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  /* Barres horizontales : rows, libellé, valeur, format, couleur, texte annexe */
+  const barres = (el, rows, opts) => {
+    const W = Math.max(280, el.clientWidth);
+    const rowH = 30, top = 4;
+    const H = rows.length * rowH + top + 4;
+    const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', opts.aria);
+    // Mesure des libellés
+    const probe = svg.append('g');
+    rows.forEach((r) => probe.append('text').attr('class', 'bk-cat').text(r[opts.label]));
+    el.replaceChildren(svg.node());
+    const labW = Math.min(W * 0.42, d3.max(probe.selectAll('text').nodes(), (n) => n.getComputedTextLength()) + 10 || 120);
+    probe.remove();
+    const vals = rows.map((r) => r[opts.value]);
+    const lo = Math.min(0, d3.min(vals)), hi = Math.max(0, d3.max(vals));
+    const valW = opts.valW || 120;
+    const x = d3.scaleLinear().domain([lo, hi || 1]).range([labW, W - valW]);
+    const tip = tooltip(el);
+    const g = svg.append('g').attr('transform', `translate(0,${top})`);
+    if (lo < 0) g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', rows.length * rowH).style('stroke', 'var(--cds-chart-reference)');
+    const row = g.selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rowH})`);
+    row.append('text').attr('class', 'bk-cat').attr('x', labW - 8).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d[opts.label]);
+    const rect = row.append('rect')
+      .attr('y', 6).attr('height', rowH - 12).attr('rx', 3)
+      .attr('x', (d) => x(Math.min(0, d[opts.value])))
+      .style('fill', (d) => (opts.color ? opts.color(d) : dash.colors[0]));
+    const finalW = (d) => Math.max(1, Math.abs(x(d[opts.value]) - x(0)));
+    if (prefersMotion() && !el.dataset.anime) { rect.attr('width', 0).transition().duration(500).attr('width', finalW); el.dataset.anime = '1'; }
+    else rect.attr('width', finalW);
+    row.append('text').attr('class', 'bk-val')
+      .attr('x', (d) => x(Math.max(0, d[opts.value])) + 6).attr('y', rowH / 2).attr('dy', '0.35em')
+      .text((d) => opts.fmt(d[opts.value]) + (opts.extra ? opts.extra(d) : ''));
+    row.append('rect').attr('x', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+      .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.show(opts.tip(d), px, py); })
+      .on('pointerleave', () => tip.hide());
+  };
+
+  /* ---------- Courbe N vs N-1 ---------- */
+  window.bkMode = window.bkMode || 'mensuel';
+  document.querySelectorAll('.bk-toggle button').forEach((b) => {
+    b.addEventListener('click', () => {
+      window.bkMode = b.dataset.mode;
+      document.querySelectorAll('.bk-toggle button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      dash.draw('courbe');
+    });
+  });
+
+  dash.draw('courbe', (el) => {
+    const g = dash.data('mensuel');
+    if (placeholder(el, g)) return;
+    const cumul = window.bkMode === 'cumul';
+    const kN = cumul ? 'cumul_n' : 'montant_n', kP = cumul ? 'cumul_n1' : 'montant_n1';
+    const rows = g.data;
+    const a = anneeChoisie();
+    const W = Math.max(300, el.clientWidth), H = 300;
+    const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', `Montant net ${cumul ? 'cumulé' : 'mensuel'} en ${a} comparé à ${a - 1}`);
+    el.replaceChildren(svg.node());
+    const maxV = d3.max(rows, (r) => Math.max(r[kN] || 0, r[kP] || 0)) || 1;
+    const y = d3.scaleLinear().domain([0, maxV * 1.08]).nice().range([H - 28, 8]);
+    const yAxis = svg.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(fFCFAaxe).tickSize(0));
+    const left = (d3.max(yAxis.selectAll('text').nodes(), (n) => n.getComputedTextLength()) || 30) + 12;
+    yAxis.attr('transform', `translate(${left},0)`).select('.domain').remove();
+    const x = d3.scalePoint().domain(d3.range(1, 13)).range([left + 14, W - 14]);
+    svg.insert('g', ':first-child').selectAll('line').data(y.ticks(5)).join('line')
+      .attr('x1', left).attr('x2', W).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--cds-chart-grid)');
+    const step = W < 520 ? 2 : 1;
+    svg.append('g').attr('transform', `translate(0,${H - 28})`)
+      .call(d3.axisBottom(x).tickValues(d3.range(1, 13).filter((m) => (m - 1) % step === 0)).tickFormat((m) => MOIS[m - 1]).tickSize(0).tickPadding(10))
+      .select('.domain').remove();
+    const mk = (k) => d3.line().defined((r) => r[k] !== null).x((r) => x(r.mois)).y((r) => y(r[k]));
+    svg.append('path').datum(rows).attr('d', mk(kP)).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 2).style('stroke-dasharray', '5 4');
+    const pN = svg.append('path').datum(rows).attr('d', mk(kN)).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2.5);
+    if (prefersMotion() && !el.dataset.anime) {
+      const len = pN.node().getTotalLength();
+      pN.style('stroke-dasharray', `${len} ${len}`).style('stroke-dashoffset', len).transition().duration(700).style('stroke-dashoffset', 0)
+        .on('end', () => pN.style('stroke-dasharray', null));
+      el.dataset.anime = '1';
+    }
+    svg.append('g').selectAll('circle').data(rows.filter((r) => r[kN] !== null)).join('circle')
+      .attr('cx', (r) => x(r.mois)).attr('cy', (r) => y(r[kN])).attr('r', 3).style('fill', dash.colors[0]);
+    const last = rows.filter((r) => r[kN] !== null).slice(-1)[0];
+    if (last) svg.append('circle').attr('cx', x(last.mois)).attr('cy', y(last[kN])).attr('r', 5).style('fill', dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2);
+    const tip = tooltip(el);
+    const guide = svg.append('line').attr('y1', 8).attr('y2', H - 28).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+    const bw = (x.step && x.step()) || 40;
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.mois) - bw / 2).attr('width', bw).attr('y', 0).attr('height', H - 28).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => {
+        guide.attr('x1', x(r.mois)).attr('x2', x(r.mois)).style('opacity', 1);
+        const [px, py] = d3.pointer(ev, el);
+        const e = r[kN] !== null && r[kP] ? (r[kN] - r[kP]) / r[kP] : null;
+        const lines = [line(MOIS[r.mois - 1] + ' ' + a, r[kN] === null ? '—' : fFCFA(r[kN])), line(MOIS[r.mois - 1] + ' ' + (a - 1), r[kP] === null ? '—' : fFCFA(r[kP]), true)];
+        if (e !== null) lines.push(line('Évolution', fSignedPct(e)));
+        tip.show(lines, px, py);
+      })
+      .on('pointerleave', () => { guide.style('opacity', 0); tip.hide(); });
+  });
+
+  /* ---------- Tableau des agences ---------- */
+  dash.draw('table-agences', (tb) => {
+    const g = dash.data('agences');
+    if (g.status !== 'ok') { tb.replaceChildren(); return; }
+    const max = d3.max(g.data, (r) => r.montant_net) || 1;
+    const trs = g.data.map((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r.agence);
+      const td = (cls) => { const c = document.createElement('td'); if (cls) c.className = cls; tr.appendChild(c); return c; };
+      const c1 = td(); c1.textContent = r.agence;
+      const v = document.createElement('span'); v.className = 'bk-ville'; v.textContent = `${r.ville} · ${r.type_agence}`; c1.appendChild(v);
+      const c2 = td('num'); const wrap = document.createElement('div'); wrap.className = 'bk-barcell';
+      const bar = document.createElement('span'); bar.className = 'bk-minibar'; bar.style.width = Math.round(70 * r.montant_net / max) + 'px';
+      const t = document.createElement('span'); t.textContent = fFCFA(r.montant_net);
+      wrap.append(bar, t); c2.appendChild(wrap);
+      const c3 = td('num'); const d = document.createElement('span'); d.className = 'bk-delta';
+      if (r.evol === null) { d.textContent = '—'; d.classList.add('is-flat'); }
+      else { d.textContent = fSignedPct(r.evol); d.classList.add(Math.abs(r.evol) < 0.0005 ? 'is-flat' : r.evol > 0 ? 'is-good' : 'is-bad'); }
+      c3.appendChild(d);
+      const c4 = td('num'); c4.textContent = r.marge_pct === null ? '—' : fPct(r.marge_pct);
+      const c5 = td('num'); c5.textContent = fInt(r.nb_operations);
+      return tr;
+    });
+    tb.replaceChildren(...trs);
+  });
+
+  /* ---------- Canaux ---------- */
+  dash.draw('canaux', (el) => {
+    const g = dash.data('canaux');
+    if (placeholder(el, g)) return;
+    barres(el, g.data, {
+      label: 'canal', value: 'nb_operations', fmt: fInt, valW: 110,
+      aria: `Nombre d'opérations par canal en ${anneeChoisie()}`,
+      extra: (d) => (d.evol === null ? '' : `  (${fSignedPct(d.evol)})`),
+      tip: (d) => [line(d.canal, fInt(d.nb_operations) + ' opérations'), line('vs année précédente', d.evol === null ? '—' : fSignedPct(d.evol), true)],
+    });
+  });
+
+  /* ---------- Campagnes ---------- */
+  dash.draw('campagnes', (el) => {
+    const g = dash.data('campagnes');
+    if (placeholder(el, g)) return;
+    barres(el, g.data, {
+      label: 'objectif', value: 'roi', fmt: fSignedPct, valW: 70,
+      aria: `ROI des campagnes marketing par objectif en ${anneeChoisie()}`,
+      color: (d) => (d.roi < 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0]),
+      tip: (d) => [line(d.objectif, fSignedPct(d.roi)), line('Budget', fFCFA(d.budget), true), line('Revenu généré', fFCFA(d.revenu), true), line('Campagnes', fInt(d.nb_campagnes), true)],
+    });
+  });
+
+  /* ---------- Réclamations par motif ---------- */
+  dash.draw('motifs', (el) => {
+    const g = dash.data('motifs');
+    if (placeholder(el, g)) return;
+    barres(el, g.data, {
+      label: 'motif', value: 'nb_reclamations', fmt: fInt, valW: 130,
+      aria: `Réclamations par motif en ${anneeChoisie()}`,
+      extra: (d) => (d.taux_resolution === null ? '' : ` · ${fPct(d.taux_resolution)} résolues`),
+      tip: (d) => [line(d.motif, fInt(d.nb_reclamations) + ' réclamations'), line('Résolues', d.taux_resolution === null ? '—' : fPct(d.taux_resolution), true)],
+    });
+  });
+</script>
