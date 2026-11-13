@@ -41,6 +41,60 @@ table Opérations
 		formatString: #,##0" FCFA"
 		lineageTag: e34870d8-4853-47d1-98a6-ab126d9602b0
 
+	/// Montant Net Total sur la même période de l'année précédente. Nécessite une seule année dans le contexte (filtre, axe ou segment Année).
+	measure 'Montant Net Total N-1' = IF(HASONEVALUE(Calendrier[Année]), CALCULATE([Montant Net Total], SAMEPERIODLASTYEAR(Calendrier[Date])))
+		formatString: #,##0" FCFA"
+		displayFolder: Comparaisons temporelles
+		lineageTag: c2bebd3b-4b44-4459-8a81-3a4ae30298b3
+
+	/// Évolution de Montant Net Total par rapport à l'année précédente (N vs N-1). Vide si l'une des deux périodes n'a pas de données.
+	measure 'Montant Net Total Évol. %' = VAR N = [Montant Net Total] VAR N1 = [Montant Net Total N-1] RETURN IF(NOT ISBLANK(N) && NOT ISBLANK(N1), DIVIDE(N - N1, N1))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaisons temporelles
+		lineageTag: 64138a89-fb6b-4adf-9b0b-873bf162d7df
+
+	/// Montant Net Total cumulé depuis le 1er janvier de l'année (YTD). Nécessite une seule année dans le contexte.
+	measure 'Montant Net Total Cumul Annuel' = IF(HASONEVALUE(Calendrier[Année]), TOTALYTD([Montant Net Total], Calendrier[Date]))
+		formatString: #,##0" FCFA"
+		displayFolder: Comparaisons temporelles
+		lineageTag: 19469c7e-2d06-4434-ac2b-93644bcecf28
+
+	/// Marge Totale sur la même période de l'année précédente. Nécessite une seule année dans le contexte (filtre, axe ou segment Année).
+	measure 'Marge Totale N-1' = IF(HASONEVALUE(Calendrier[Année]), CALCULATE([Marge Totale], SAMEPERIODLASTYEAR(Calendrier[Date])))
+		formatString: #,##0" FCFA"
+		displayFolder: Comparaisons temporelles
+		lineageTag: 9245736d-9dcd-4e8d-8a8e-1930f3f9d0d9
+
+	/// Évolution de Marge Totale par rapport à l'année précédente (N vs N-1). Vide si l'une des deux périodes n'a pas de données.
+	measure 'Marge Totale Évol. %' = VAR N = [Marge Totale] VAR N1 = [Marge Totale N-1] RETURN IF(NOT ISBLANK(N) && NOT ISBLANK(N1), DIVIDE(N - N1, N1))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaisons temporelles
+		lineageTag: 1f9b9ae7-6a6f-48a9-b330-4e8a35539c9d
+
+	/// Marge Totale cumulé depuis le 1er janvier de l'année (YTD). Nécessite une seule année dans le contexte.
+	measure 'Marge Totale Cumul Annuel' = IF(HASONEVALUE(Calendrier[Année]), TOTALYTD([Marge Totale], Calendrier[Date]))
+		formatString: #,##0" FCFA"
+		displayFolder: Comparaisons temporelles
+		lineageTag: 0a49338a-69d7-4343-bd6a-cd72764e1974
+
+	/// Nombre Opérations sur la même période de l'année précédente. Nécessite une seule année dans le contexte (filtre, axe ou segment Année).
+	measure 'Nombre Opérations N-1' = IF(HASONEVALUE(Calendrier[Année]), CALCULATE([Nombre Opérations], SAMEPERIODLASTYEAR(Calendrier[Date])))
+		formatString: #,##0
+		displayFolder: Comparaisons temporelles
+		lineageTag: 8ba5d264-ec0a-4710-99cc-088d91d01baf
+
+	/// Évolution de Nombre Opérations par rapport à l'année précédente (N vs N-1). Vide si l'une des deux périodes n'a pas de données.
+	measure 'Nombre Opérations Évol. %' = VAR N = [Nombre Opérations] VAR N1 = [Nombre Opérations N-1] RETURN IF(NOT ISBLANK(N) && NOT ISBLANK(N1), DIVIDE(N - N1, N1))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaisons temporelles
+		lineageTag: 1326d41b-98db-49e4-b9e9-a2f7e778b913
+
+	/// Nombre Opérations cumulé depuis le 1er janvier de l'année (YTD). Nécessite une seule année dans le contexte.
+	measure 'Nombre Opérations Cumul Annuel' = IF(HASONEVALUE(Calendrier[Année]), TOTALYTD([Nombre Opérations], Calendrier[Date]))
+		formatString: #,##0
+		displayFolder: Comparaisons temporelles
+		lineageTag: 8734fcd9-b367-4b0b-bf44-9df95a75280d
+
 	column ID_Opération
 		dataType: string
 		isHidden

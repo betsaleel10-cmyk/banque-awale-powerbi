@@ -16,6 +16,24 @@ table Réclamations
 		formatString: 0.0%
 		lineageTag: 844f74ad-e70d-4768-93e9-b9480c4ec27d
 
+	/// Nombre de Réclamations sur la même période de l'année précédente. Nécessite une seule année dans le contexte (filtre, axe ou segment Année).
+	measure 'Nombre de Réclamations N-1' = IF(HASONEVALUE(Calendrier[Année]), CALCULATE([Nombre de Réclamations], SAMEPERIODLASTYEAR(Calendrier[Date])))
+		formatString: #,##0
+		displayFolder: Comparaisons temporelles
+		lineageTag: 2f403cce-af78-4727-b6c0-19c6d41bd38a
+
+	/// Évolution de Nombre de Réclamations par rapport à l'année précédente (N vs N-1). Vide si l'une des deux périodes n'a pas de données.
+	measure 'Nombre de Réclamations Évol. %' = VAR N = [Nombre de Réclamations] VAR N1 = [Nombre de Réclamations N-1] RETURN IF(NOT ISBLANK(N) && NOT ISBLANK(N1), DIVIDE(N - N1, N1))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Comparaisons temporelles
+		lineageTag: ae770d41-704c-417d-a6ae-d5861ad554a9
+
+	/// Nombre de Réclamations cumulé depuis le 1er janvier de l'année (YTD). Nécessite une seule année dans le contexte.
+	measure 'Nombre de Réclamations Cumul Annuel' = IF(HASONEVALUE(Calendrier[Année]), TOTALYTD([Nombre de Réclamations], Calendrier[Date]))
+		formatString: #,##0
+		displayFolder: Comparaisons temporelles
+		lineageTag: 5dddc761-a6e3-4373-99e1-5fcd7d59f189
+
 	column ID_Réclamation
 		dataType: string
 		isHidden

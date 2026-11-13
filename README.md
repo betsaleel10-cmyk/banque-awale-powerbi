@@ -177,7 +177,7 @@ puis Bouaké, Yamoussoukro, San-Pédro, Korhogo et Daloa. Les clients sont répa
 - **25 tables** : 24 issues d'Excel + `Calendrier` (générée en M, marquée comme table de dates)
 - **1 paramètre** : `CheminSource` (chemin du fichier Excel)
 - **34 relations**, dont 9 vers le calendrier partagé
-- **39 mesures DAX explicites**, avec description et format d'affichage
+- **51 mesures DAX explicites**, avec description et format d'affichage
 
 ### Table Calendrier
 
@@ -205,6 +205,23 @@ Elle est reliée à **9 tables d'événements uniquement** : `Opérations`, `Ré
 | `Objectifs_Commerciaux` | Objectif Total · Réalisé Total · Taux de Réalisation Moyen |
 | `Campagnes_Marketing` | Nombre de Campagnes · Budget Marketing Total · Encours Généré · ROI Moyen |
 | `Agences` / `Employés` / `Détails_Opérations` | Nombre Agences · Objectif Encours Mensuel · Nombre Employés · Masse Salariale · Nombre de Lignes · Montant/Marge Ligne · Quantité Totale |
+
+### Comparaisons temporelles
+
+Dossier d'affichage **« Comparaisons temporelles »** (tables `Opérations` et `Réclamations`), basé sur la table `Calendrier` :
+
+| Mesure de base | N-1 | Évol. % | Cumul Annuel |
+|---|:-:|:-:|:-:|
+| Montant Net Total | ✓ | ✓ | ✓ |
+| Marge Totale | ✓ | ✓ | ✓ |
+| Nombre Opérations | ✓ | ✓ | ✓ |
+| Nombre de Réclamations | ✓ | ✓ | ✓ |
+
+- **N-1** : même période l'année précédente (`SAMEPERIODLASTYEAR`) ; **Évol. %** : (N − N-1) / N-1 ; **Cumul Annuel** : depuis le 1er janvier (`TOTALYTD`).
+- Ces mesures ne s'affichent que si **une seule année** est dans le contexte (segment, filtre ou axe `Calendrier[Année]`,
+  ou axe mensuel) : sans filtre, « N-1 » couvrirait toute la période et l'évolution serait trompeuse.
+- Utiliser les colonnes de `Calendrier` (et non les dates des tables de faits) dans les axes et segments.
+- Valeurs de contrôle — Montant Net Total, évolution annuelle : 2022 **+3,5 %** · 2023 **−0,7 %** · 2024 **−0,9 %** · 2025 **+2,1 %**.
 
 ---
 

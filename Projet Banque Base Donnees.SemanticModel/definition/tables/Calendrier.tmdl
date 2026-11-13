@@ -16,29 +16,29 @@ table Calendrier
 		dataType: int64
 		formatString: 0
 		lineageTag: 6bdae91f-97db-4c57-b379-c4ace0dc225f
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Année
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Trimestre
 		dataType: int64
 		formatString: 0
 		lineageTag: 5cab0210-8dab-4a3b-a606-6958c82d0612
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Trimestre
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column NuméroMois
 		dataType: int64
 		isHidden
 		formatString: 0
 		lineageTag: 0434941a-33b6-4035-b74b-b2d40f7c53ff
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: NuméroMois
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column Mois
 		dataType: string
@@ -51,10 +51,10 @@ table Calendrier
 		dataType: int64
 		formatString: 0
 		lineageTag: a3a7d6b6-aafc-4dfc-ab79-3ff03cd9bd8d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Jour
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column JourSemaine
 		dataType: string
@@ -66,10 +66,10 @@ table Calendrier
 		dataType: int64
 		formatString: 0
 		lineageTag: c064b2b9-f20b-4f1d-bc20-91ac72cb16c9
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Semaine
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column AnnéeMois
 		dataType: string
