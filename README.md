@@ -6,6 +6,9 @@ Il comprend une base de données synthétique complète (Excel) et un rapport Po
 > ⚠️ Toutes les données sont **synthétiques et générées aléatoirement**. Aucun client, employé, agence ou montant
 > ne correspond à une personne ou à un établissement réel. La banque « Awalé CI » est une entité fictive.
 
+**▶ [Voir la démo interactive en ligne](https://betsaleel10-cmyk.github.io/banque-awale-powerbi/)** — version web du tableau de bord,
+consultable dans le navigateur sans Power BI (sélecteur d'année, comparaison N vs N-1, infobulles).
+
 ---
 
 ![Vue d'Ensemble Direction](docs/images/01-vue-ensemble-direction.png)
@@ -264,9 +267,12 @@ Un tableau de bord web, consultable sans Power BI (Mac, téléphone), reprend l'
 indicateurs de l'année avec évolution vs N-1, montant net mensuel N vs N-1 (ou cumulé), performance des 12 agences,
 opérations par canal, ROI des campagnes par objectif et réclamations par motif, avec un sélecteur d'année.
 
-- Lien : https://claude.ai/artifact/WgQntgvxQ9QtZNxYRfSiZq (privé tant qu'il n'est pas partagé depuis le menu Partager)
+- **Démo en ligne : https://betsaleel10-cmyk.github.io/banque-awale-powerbi/**
 - Page : `web/index.html` · Données : `web/data/*.json`, produites par `scripts/exporter_tableau_web.py`
-- Les données sont **figées** : après une modification de l'Excel, relancer l'export puis remplacer les fichiers dans le volet Sources du tableau de bord.
+- La démo publique est assemblée par `scripts/construire_demo.py` (thème et moteur autonomes dans `web/autonome/`)
+  et publiée automatiquement sur GitHub Pages par le workflow `.github/workflows/demo-pages.yml` à chaque modification de `web/`.
+  Pour la tester en local : `python scripts/construire_demo.py` puis `python -m http.server --directory _site`.
+- Les données sont **figées** : après une modification de l'Excel, relancer l'export (`exporter_tableau_web.py`) puis pousser les nouveaux fichiers JSON.
 - L'encours par catégorie de produit n'y figure pas (voir Limites connues).
 
 ## Conventions & choix techniques
@@ -308,6 +314,7 @@ Les corrections apportées depuis sont scriptées dans [`scripts/`](scripts/) (P
 | Script | Rôle |
 |---|---|
 | `exporter_tableau_web.py` | Exporte les agrégats du tableau de bord web dans `web/data/` (5 fichiers JSON). |
+| `construire_demo.py` | Assemble la démo web autonome dans `_site/` (publiée sur GitHub Pages). |
 | `recalibrer_campagnes.py` | Remet budgets, entonnoir (impressions → conversions), encours généré et ROI des campagnes à l'échelle de la banque. S'exécute une seule fois (garde-fou dans `Paramètres`). |
 
 ### Modifier le rapport

@@ -1,0 +1,97 @@
+/* Thème de la démo autonome — reprend les couleurs du thème Power BI Banque Awalé (bleu marine / or).
+   Définit les variables CSS que web/index.html attend de son hôte. */
+:root {
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-anthropic-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+
+  --color-bg: #f4f6f9;
+  --color-panel: #ffffff;
+  --color-fg: #132235;
+  --color-fg-muted: #5b6778;
+  --color-border-line: #dfe4eb;
+  --color-ok: #2e7d5b;
+  --color-bad: #b0463e;
+
+  --cds-text-secondary: #5b6778;
+  --cds-border: #dfe4eb;
+  --cds-surface-popover: #ffffff;
+  --cds-shadow-popover: 0 1px 2px rgba(15, 42, 74, .08), 0 8px 24px -10px rgba(15, 42, 74, .25);
+  --cds-chart-axis: #c4ccd6;
+  --cds-chart-grid: #e9edf2;
+  --cds-chart-muted: #9aa5b4;
+  --cds-chart-reference: #8c97a8;
+  --cds-chart-status-critical: #b0463e;
+
+  --cds-font-size-caption: 0.8125rem;
+  --cds-font-size-body: 0.9375rem;
+  --cds-font-size-heading: 1.0625rem;
+  --cds-font-size-title: 1.75rem;
+  --cds-font-weight-medium: 600;
+
+  --cds-gap-xs: 4px;
+  --cds-gap-sm: 8px;
+  --cds-gap-md: 14px;
+  --cds-gap-lg: 20px;
+  --cds-gap-xl: 28px;
+  --cds-pad-md: 14px;
+  --cds-pad-lg: 20px;
+  --cds-radius: 10px;
+
+  --bk-c0: #0f2a4a;
+  --bk-gold: #c9a24d;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0c1522;
+    --color-panel: #132235;
+    --color-fg: #e8edf4;
+    --color-fg-muted: #a3afbf;
+    --color-border-line: #26364b;
+    --color-ok: #5fbf93;
+    --color-bad: #ec8a80;
+    --cds-text-secondary: #a3afbf;
+    --cds-border: #26364b;
+    --cds-surface-popover: #1a2c44;
+    --cds-shadow-popover: 0 8px 24px -10px rgba(0, 0, 0, .6);
+    --cds-chart-axis: #3a4c63;
+    --cds-chart-grid: #1f2f44;
+    --cds-chart-muted: #7d8a9c;
+    --cds-chart-reference: #7d8a9c;
+    --cds-chart-status-critical: #ec8a80;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--color-bg); }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-anthropic-sans);
+  font-size: var(--cds-font-size-body);
+}
+
+.demo-bandeau {
+  background: #0f2a4a;
+  color: #fff;
+  border-bottom: 3px solid var(--bk-gold);
+}
+.demo-bandeau-inner {
+  max-width: 1200px; margin: 0 auto; padding: 10px 24px;
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between;
+  font-size: var(--cds-font-size-caption);
+}
+.demo-bandeau a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.demo-bandeau a:hover { color: var(--bk-gold); }
+.demo-page { max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
+.demo-pied { max-width: 1200px; margin: 0 auto; padding: 0 24px 32px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.demo-pied a { color: inherit; }
+
+.dash-select {
+  font: inherit; color: var(--color-fg); background: var(--color-panel);
+  border: 1px solid var(--color-border-line); border-radius: 8px; padding: 6px 10px;
+}
+.dash-select:focus-visible { outline: 2px solid var(--bk-gold); outline-offset: 1px; }
+.bk-tip { z-index: 5; padding: 8px 10px; border-radius: 8px; font-size: var(--cds-font-size-caption); line-height: 1.5; white-space: nowrap; }

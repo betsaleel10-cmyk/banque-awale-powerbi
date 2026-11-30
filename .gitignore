@@ -12,3 +12,8 @@ __pycache__/
 .venv/
 # Node
 node_modules/
+
+# Démo web construite (générée par scripts/construire_demo.py)
+_site/
+# Réglages locaux Claude
+.claude/
