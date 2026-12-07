@@ -1,6 +1,6 @@
 # Banque Awalé CI — Base de données & Tableau de bord Power BI
 
-> 🤖 **Réalisé avec l'IA.** Je ne suis pas développeur : les mesures DAX et une partie du rapport Power BI de ce projet ont été écrits avec un assistant IA (Claude), sous ma direction. Les questions métier, les choix d'analyse, la vérification des résultats et les recommandations sont les miens.
+> 🤖 **Réalisé avec l'IA.** Je ne suis pas développeur : les mesures DAX et une partie du rapport Power BI de ce projet ont été écrites avec un assistant IA (Claude), sous ma direction. Les questions métier, les choix d'analyse, la vérification des résultats et les recommandations sont les miens.
 
 Projet d'analyse décisionnelle pour **Banque Awalé CI**, un établissement bancaire fictif implanté en Côte d'Ivoire.
 Il comprend une base de données synthétique complète (Excel) et un rapport Power BI multipages destiné à la direction générale.
